@@ -14,7 +14,9 @@ D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\JobPortal.API.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\JobPortal.API.pdb
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Azure.Core.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Azure.Identity.dll
+D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\BCrypt-Net-Next.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Humanizer.dll
+D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.AspNetCore.OpenApi.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.CodeAnalysis.dll
@@ -28,12 +30,14 @@ D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.EntityF
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Extensions.DependencyModel.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Extensions.Logging.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Extensions.Options.dll
+D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Extensions.Primitives.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Identity.Client.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
 D:\dotnet\jobportal\src\backend\JobPortal.API\bin\Debug\net8.0\Microsoft.IdentityModel.Abstractions.dll

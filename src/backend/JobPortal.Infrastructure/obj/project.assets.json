@@ -2776,6 +2776,7 @@
     "net8.0": [
       "BCrypt.Net-Next >= 4.2.0",
       "JobPortal.Application >= 1.0.0",
+      "JobPortal.Domain >= 1.0.0",
       "Microsoft.EntityFrameworkCore >= 8.*",
       "Microsoft.EntityFrameworkCore.SqlServer >= 8.*"
     ]
@@ -2807,6 +2808,9 @@
           "projectReferences": {
             "D:\\dotnet\\jobportal\\src\\backend\\JobPortal.Application\\JobPortal.Application.csproj": {
               "projectPath": "D:\\dotnet\\jobportal\\src\\backend\\JobPortal.Application\\JobPortal.Application.csproj"
+            },
+            "D:\\dotnet\\jobportal\\src\\backend\\JobPortal.Domain\\JobPortal.Domain.csproj": {
+              "projectPath": "D:\\dotnet\\jobportal\\src\\backend\\JobPortal.Domain\\JobPortal.Domain.csproj"
             }
           }
         }

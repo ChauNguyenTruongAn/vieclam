@@ -148,6 +148,9 @@
             "projectReferences": {
               "D:\\dotnet\\jobportal\\src\\backend\\JobPortal.Application\\JobPortal.Application.csproj": {
                 "projectPath": "D:\\dotnet\\jobportal\\src\\backend\\JobPortal.Application\\JobPortal.Application.csproj"
+              },
+              "D:\\dotnet\\jobportal\\src\\backend\\JobPortal.Domain\\JobPortal.Domain.csproj": {
+                "projectPath": "D:\\dotnet\\jobportal\\src\\backend\\JobPortal.Domain\\JobPortal.Domain.csproj"
               }
             }
           }
