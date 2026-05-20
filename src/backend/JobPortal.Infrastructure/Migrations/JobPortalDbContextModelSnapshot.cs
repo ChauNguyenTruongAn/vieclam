@@ -69,6 +69,33 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Công nghệ thông tin / Phần mềm"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Marketing / Truyền thông"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Kế toán / Kiểm toán"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Quản trị nhân sự"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Kinh doanh / Bán hàng"
+                        });
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Company", b =>
@@ -195,6 +222,33 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Locations");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Hồ Chí Minh"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Hà Nội"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Đà Nẵng"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Cần Thơ"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Remote (Làm việc từ xa)"
+                        });
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Resume", b =>
@@ -299,6 +353,38 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Skills");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = ".NET / C#"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "ReactJS / JavaScript"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "SQL Server"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Golang"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Flutter / Dart"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Docker / Devops"
+                        });
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.User", b =>
