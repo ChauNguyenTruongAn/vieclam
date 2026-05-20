@@ -4,6 +4,8 @@ using JobPortal.Application.Interfaces;
 using JobPortal.Domain.Entities;
 using JobPortal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using JobPortal.Application.DTOs.Search;
+using JobPortal.Domain.Enums;
 
 namespace JobPortal.Infrastructure.Services;
 
@@ -60,5 +62,68 @@ public class JobService : IJobService
         await _context.SaveChangesAsync();
 
         return jobPost.Id;
+    }
+
+    public async Task<PagedResult<JobPost>> SearchJobsAsync(JobSearchFilter filter)
+    {
+        // 1. Tạo Query gốc, lấy các tin đã được duyệt (Published)
+        var query = _context.JobPosts
+            .Include(j => j.Company)
+            .Include(j => j.Category)
+            .Include(j => j.Skills)
+            .Include(j => j.Locations)
+            .Where(j => j.Status == JobStatus.Published)
+            .AsNoTracking() // Tăng tốc độ đọc dữ liệu vì không cần theo dõi trạng thái thay đổi
+            .AsQueryable();
+
+        // 2. Lọc theo Từ khóa (Keyword) nếu có
+        if (!string.IsNullOrWhiteSpace(filter.Keyword))
+        {
+            var keyword = filter.Keyword.Trim().ToLower();
+            query = query.Where(j => j.Title.ToLower().Contains(keyword) || 
+                                    j.Company.CompanyName.ToLower().Contains(keyword));
+        }
+
+        // 3. Lọc theo Ngành nghề (Category)
+        if (filter.CategoryId.HasValue)
+        {
+            query = query.Where(j => j.CategoryId == filter.CategoryId.Value);
+        }
+
+        // 4. Lọc theo Cấp bậc (JobLevel)
+        if (filter.JobLevel.HasValue)
+        {
+            query = query.Where(j => j.JobLevel == filter.JobLevel.Value);
+        }
+
+        // 5. Lọc theo Hình thức làm việc (WorkType)
+        if (filter.WorkType.HasValue)
+        {
+            query = query.Where(j => j.WorkType == filter.WorkType.Value);
+        }
+
+        // 6. Lọc theo Địa điểm (Thông qua bảng trung gian Many-to-Many)
+        if (filter.LocationId.HasValue)
+        {
+            query = query.Where(j => j.Locations.Any(l => l.Id == filter.LocationId.Value));
+        }
+
+        // 7. Lọc theo Mức lương
+        if (filter.MinSalary.HasValue)
+        {
+            query = query.Where(j => j.IsNegotiable || j.SalaryMax >= filter.MinSalary.Value);
+        }
+
+        // 8. Đếm tổng số bản ghi thỏa mãn điều kiện lọc (trước khi phân trang)
+        var totalItems = await query.CountAsync();
+
+        // 9. Thực hiện Phân trang và Sắp xếp tin mới nhất lên đầu
+        var items = await query
+            .OrderByDescending(j => j.CreatedAt)
+            .Skip((filter.PageNumber - 1) * filter.PageSize)
+            .Take(filter.PageSize)
+            .ToListAsync();
+
+        return new PagedResult<JobPost>(items, totalItems, filter.PageNumber, filter.PageSize);
     }
 }

@@ -1,6 +1,7 @@
 // File: JobPortal.API/Controllers/JobController.cs
 using System.Security.Claims;
 using JobPortal.Application.DTOs;
+using JobPortal.Application.DTOs.Search;
 using JobPortal.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -36,5 +37,13 @@ public class JobController : ControllerBase
             message = "Đăng tin tuyển dụng thành công, đang chờ Admin phê duyệt.", 
             jobId = jobId 
         });
+    }
+
+    [HttpGet("search")]
+    [AllowAnonymous] // Cho phép tất cả mọi người (khách) gọi API này công khai
+    public async Task<IActionResult> SearchJobs([FromQuery] JobSearchFilter filter)
+    {
+        var result = await _jobService.SearchJobsAsync(filter);
+        return Ok(result);
     }
 }
