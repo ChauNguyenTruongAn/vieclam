@@ -1,12 +1,17 @@
 using System.Text;
 using JobPortal.Application.Interfaces;
-using JobPortal.Infrastructure.Data;         // Để gọi JobPortalDbContext
+using JobPortal.Infrastructure.Data;
 using JobPortal.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// [SỬA LỖI 1]: Bắt buộc phải có dòng này để .NET nhận diện hệ thống Controllers
+builder.Services.AddControllers();
+
 builder.Services.AddDbContext<JobPortalDbContext>(options =>
        options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -26,7 +31,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp",
-        policy => policy.WithOrigins("http://localhost:5173") // Port mặc định của Vite
+        policy => policy.WithOrigins("http://localhost:5173")
                         .AllowAnyHeader()
                         .AllowAnyMethod());
 });
@@ -35,26 +40,63 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IJobService, JobService>();
 builder.Services.AddScoped<IApplicationService, ApplicationService>();
 
-// Add services to the container.
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
+// Cấu hình SwaggerGen (Chỉ gọi DUY NHẤT 1 LẦN, đã bỏ dòng trống gây đè dữ liệu)
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo 
+    { 
+        Title = "Job Portal API System", 
+        Version = "v1",
+        Description = "Hệ thống API nền tảng tìm kiếm việc làm - Châu Nguyễn Trường An"
+    });
+
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Nhập Token của bạn theo định dạng: Bearer {chuỗi_token_của_bạn}"
+    });
+
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
 
 var app = builder.Build(); 
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Job Portal API v1");
+    });
 }
 
 app.UseHttpsRedirection();
+
+// Kích hoạt CORS và bảo mật định danh
 app.UseCors("AllowReactApp");
+app.UseAuthentication();
+app.UseAuthorization();
+
+// [SỬA LỖI 2]: Định tuyến đường đi cho các API Controller của bạn
+app.MapControllers(); 
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
