@@ -13,6 +13,12 @@ public class SeekerProfile
     public string? Phone { get; set; }
     public string? Address { get; set; }
     public string? AvatarUrl { get; set; }
+    // File: JobPortal.Domain/Entities/SeekerProfile.cs
+    public string? Title { get; set; }          // Ví dụ: Fullstack Developer
+    public string? Experience { get; set; }     // Mô tả kinh nghiệm làm việc
+    public string? Education { get; set; }      // Học vấn (Trường học, bằng cấp)
+    public string? SkillsSummary { get; set; }  // Tóm tắt kỹ năng chính
+    public string? Description { get; set; }           // Tóm tắt bản thân (nếu muốn)
 
     // Navigation Properties
     public virtual User User { get; set; } = null!;

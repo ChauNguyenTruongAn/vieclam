@@ -14,6 +14,8 @@ public class Company
     public string? Website { get; set; }
     public bool IsVerified { get; set; } = false;
 
+    public string? Description { get; set; } // Mô tả chi tiết về công ty, có thể chứa HTML hoặc Markdown
+
     // Navigation Properties
     public virtual User User { get; set; } = null!;
     public virtual ICollection<JobPost> JobPosts { get; set; } = new List<JobPost>();

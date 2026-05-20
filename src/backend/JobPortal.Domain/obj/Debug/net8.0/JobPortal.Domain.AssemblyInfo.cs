@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("JobPortal.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+751959390da640e557c7d38cf0fddeee6f20ec66")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6271a112f54ba209aa861a2063fb1a546388f4e1")]
 [assembly: System.Reflection.AssemblyProductAttribute("JobPortal.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("JobPortal.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
