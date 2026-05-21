@@ -3,6 +3,8 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
+import JobsPage from "./pages/JobsPage";
+import JobDetailPage from "./pages/JobDetailPage";
 
 // Định nghĩa cấu trúc các tuyến đường (Routes)
 const router = createBrowserRouter([
@@ -19,13 +21,10 @@ const router = createBrowserRouter([
         element: <LoginPage />,
       },
       {
-        path: "jobs",
-        element: (
-          <div className="container-custom py-12 font-bold text-xl">
-            Danh sách việc làm
-          </div>
-        ),
+        path: "jobs", // Thay thế dòng component mockup cũ bằng component thật dưới đây:
+        element: <JobsPage />,
       },
+      { path: "jobs/:id", element: <JobDetailPage /> },
     ],
   },
   // Nếu sau này bạn có Layout dành riêng cho Admin (không có Footer chẳng hạn),

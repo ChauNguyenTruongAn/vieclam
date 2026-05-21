@@ -94,3 +94,9 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
 *   Bổ sung API lấy chi tiết bài viết công khai (`GET /api/job/{id}`) tích hợp cơ chế nạp eager-loading đa tầng tối ưu.
 *   Xây dựng `EmployerController` cùng giải pháp bảo mật chéo (Cross-tenant Validation) ngăn chặn rò rỉ dữ liệu khi cập nhật trạng thái đơn ứng tuyển.
 *   Chính thức nghiệm thu tầng Backend Clean Architecture, sẵn sàng cung cấp tài nguyên cho Frontend kết nối.
+
+
+### 📅 21/05/2026 - Giai đoạn 16: Phát triển Trang Chi tiết Việc làm và Cửa sổ Ứng tuyển (Quick Apply)
+*   Xây dựng màn hình `JobDetailPage.jsx` hiển thị trọn vẹn mô tả dữ liệu dạng HTML thông qua cơ chế `dangerouslySetInnerHTML`.
+*   Tích hợp Modal tương tác nạp động danh sách CV cá nhân (`/candidate/resume`) giúp ứng viên lựa chọn hồ sơ linh hoạt.
+*   Kết nối đồng bộ API Endpoint ứng tuyển (`/candidate/apply`), thiết lập trạng thái gửi đơn bảo mật cao dựa trên JWT.
