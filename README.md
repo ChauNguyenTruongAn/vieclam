@@ -100,3 +100,9 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
 *   Xây dựng màn hình `JobDetailPage.jsx` hiển thị trọn vẹn mô tả dữ liệu dạng HTML thông qua cơ chế `dangerouslySetInnerHTML`.
 *   Tích hợp Modal tương tác nạp động danh sách CV cá nhân (`/candidate/resume`) giúp ứng viên lựa chọn hồ sơ linh hoạt.
 *   Kết nối đồng bộ API Endpoint ứng tuyển (`/candidate/apply`), thiết lập trạng thái gửi đơn bảo mật cao dựa trên JWT.
+
+
+### 📅 21/05/2026 - Giai đoạn 17: Triển khai Giao diện Xác thực 2-trong-1 và Quản lý Trạng thái Token
+*   Xây dựng màn hình `AuthPage.jsx` xử lý động hai trạng thái Đăng ký/Đăng nhập tích hợp hiệu ứng UI linh hoạt.
+*   Thiết lập cơ chế phân phối quyền, tự động lưu trữ JWT Token và User Role an toàn vào `LocalStorage` ngay sau khi đăng nhập thành công.
+*   Cấu hình cơ chế điều phối định tuyến thông minh (Smart-routing) đưa người dùng về đúng trang Dashboard quản trị riêng biệt dựa trên thẻ Claims nhận về.
