@@ -106,3 +106,8 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
 *   Xây dựng màn hình `AuthPage.jsx` xử lý động hai trạng thái Đăng ký/Đăng nhập tích hợp hiệu ứng UI linh hoạt.
 *   Thiết lập cơ chế phân phối quyền, tự động lưu trữ JWT Token và User Role an toàn vào `LocalStorage` ngay sau khi đăng nhập thành công.
 *   Cấu hình cơ chế điều phối định tuyến thông minh (Smart-routing) đưa người dùng về đúng trang Dashboard quản trị riêng biệt dựa trên thẻ Claims nhận về.
+
+### 📅 21/05/2026 - Giai đoạn 18: Phát triển Trình Theo dõi Trạng thái Đơn ứng tuyển (Applications Tracker)
+*   Xây dựng cấu trúc màn hình `ApplicationsTracker.jsx` hiển thị lịch sử nộp CV dưới cấu trúc bảng lưới tinh tế, tối ưu trải nghiệm.
+*   Thiết lập Component phân tách màu sắc trạng thái (State-driven Badges) tương ứng với 5 cột mốc xử lý hồ sơ thực tế của doanh nghiệp.
+*   Đồng bộ kết nối API `/candidate/applications`, hỗ trợ tự động cập nhật tiến độ duyệt của nhà tuyển dụng theo thời gian thực.
