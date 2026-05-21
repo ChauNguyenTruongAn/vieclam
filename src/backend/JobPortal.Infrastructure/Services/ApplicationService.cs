@@ -95,4 +95,29 @@ public class ApplicationService : IApplicationService
             })
             .ToListAsync();
     }
+    
+    // Thêm vào ApplicationService.cs
+    public async Task<bool> UpdateApplicationStatusAsync(Guid userId, Guid applicationId, ApplicationStatus status)
+    {
+        // 1. Tìm công ty gắn liền với tài khoản đang đăng nhập
+        var company = await _context.Companies.FirstOrDefaultAsync(c => c.UserId == userId);
+        if (company == null) return false;
+
+        // 2. Lấy thông tin đơn ứng tuyển kèm theo thông tin bài đăng
+        var application = await _context.Applications
+            .Include(a => a.JobPost)
+            .FirstOrDefaultAsync(a => a.Id == applicationId);
+
+        if (application == null) return false;
+
+        // 3. Kiểm tra bảo mật chéo: Tin tuyển dụng này phải thuộc về công ty của người đang gọi API
+        if (application.JobPost.CompanyId != company.Id) return false;
+
+        // 4. Cập nhật trạng thái và lưu xuống Database
+        application.Status = status;
+        _context.Applications.Update(application);
+        await _context.SaveChangesAsync();
+        
+        return true;
+    }
 }

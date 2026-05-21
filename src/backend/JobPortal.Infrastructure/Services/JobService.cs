@@ -166,4 +166,41 @@ public class JobService : IJobService
         await _context.SaveChangesAsync();
         return true;
     }
+
+    // Thêm vào JobService.cs
+    public async Task<object?> GetJobPostDetailAsync(Guid jobId)
+    {
+        var job = await _context.JobPosts
+            .Include(j => j.Company)
+            .Include(j => j.Category)
+            .Include(j => j.Skills)
+            .Include(j => j.Locations)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(j => j.Id == jobId);
+
+        if (job == null) return null;
+
+        // Trả về một Object ẩn danh đã custom cấu trúc trực quan cho Frontend dễ dùng
+        return new
+        {
+            job.Id,
+            job.Title,
+            job.Quantity,
+            job.SalaryMin,
+            job.SalaryMax,
+            job.IsNegotiable,
+            job.Description,
+            job.Requirements,
+            job.Benefits,
+            job.CreatedAt,
+            job.ExpirationDate,
+            Status = job.Status.ToString(),
+            JobLevel = job.JobLevel.ToString(),
+            WorkType = job.WorkType.ToString(),
+            Category = new { job.Category.Id, job.Category.Name },
+            Company = new { job.Company.Id, job.Company.CompanyName, job.Company.LogoUrl, job.Company.Website, job.Company.Address },
+            Skills = job.Skills.Select(s => new { s.Id, s.Name }),
+            Locations = job.Locations.Select(l => new { l.Id, l.Name })
+        };
+    }
 }

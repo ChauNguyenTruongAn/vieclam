@@ -10,5 +10,6 @@ public interface IJobService
     Task<PagedResult<JobPost>> SearchJobsAsync(JobSearchFilter filter);
 
     Task<bool> ApproveJobPostAsync(Guid jobId, ApproveJobRequest request);
-    Task<IEnumerable<object>> GetPendingJobsAsync(); //
+    Task<IEnumerable<object>> GetPendingJobsAsync();
+    Task<object?> GetJobPostDetailAsync(Guid jobId);
 }

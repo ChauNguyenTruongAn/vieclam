@@ -61,3 +61,36 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
 *   Thiết kế DTO xử lý nhận dữ liệu đầu vào bao gồm cả mảng đa trị (Array Ids) cho Kỹ năng và Địa điểm.
 *   Ứng dụng cơ chế Navigation Properties của EF Core để tự động mapping và thêm dữ liệu vào các bảng trung gian Nhiều-Nhiều (`JobSkills`, `JobLocations`).
 *   Xây dựng `JobController` kết hợp bảo mật `[Authorize(Roles = "3")]` và tự động trích xuất định danh `UserId` từ JWT Token.
+
+
+### 📅 20/05/2026 - Giai đoạn 8: Hoàn thiện Master Data và Seed Dữ liệu danh mục
+*   Xây dựng `MasterDataController` cung cấp các API lấy danh sách Ngành nghề, Kỹ năng, Tỉnh thành công khai.
+*   Ứng dụng Fluent API `.HasData()` để thực hiện tự động nạp (Seed) dữ liệu danh mục chuẩn hóa vào database SQL Server.
+
+### 📅 20/05/2026 - Giai đoạn 9: Hoàn thiện API Tìm kiếm & Phân trang nâng cao
+*   Xây dựng hệ thống cấu trúc lọc động đa tiêu chí (`JobSearchFilter`) hỗ trợ tìm kiếm toàn diện cho Ứng viên.
+*   Ứng dụng `IQueryable` và kĩ thuật `AsNoTracking()` trong EF Core tối ưu hiệu năng truy vấn Linq.
+*   Xây dựng cơ chế Phân trang phía Server (Server-side Pagination) trả về metadata đầy đủ phục vụ render UI.
+
+### 📅 20/05/2026 - Giai đoạn 10: Xây dựng API Kiểm duyệt bài đăng dành cho Admin
+*   Xây dựng `AdminJobController` tích hợp bộ lọc quyền hạn nghiêm ngặt `[Authorize(Roles = "1")]`.
+*   Phát triển API lấy danh sách tin tuyển dụng đang chờ xử lý (`/pending`) sắp xếp theo thời gian nộp cũ nhất.
+*   Triển khai API xử lý đổi trạng thái phê duyệt linh hoạt, ràng buộc bắt buộc nhập lý do khi từ chối hồ sơ doanh nghiệp.
+
+### 📅 20/05/2026 - Giai đoạn 11: Hoàn thiện cụm API Ứng tuyển & Lưu trữ CV (Candidate)
+*   Xây dựng hệ thống quản lý siêu dữ liệu CV (`Resumes`), hỗ trợ cơ chế thiết lập file đính kèm mặc định cho Ứng viên.
+*   Phát triển logic kiểm tra ràng buộc nghiêm ngặt cho hành vi ứng tuyển: Chặn spam nộp trùng lặp, check hạn nộp và kiểm tra trạng thái kiểm duyệt bài đăng.
+*   Xây dựng API `Application Tracker` hỗ trợ theo dõi tiến trình xử lý hồ sơ trực quan của Ứng viên theo thời gian thực.
+
+### 📅 20/05/2026 - Giai đoạn 12: Tích hợp Swagger Security và Hoàn tất Kiểm thử Tầng API
+*   Cấu hình thành công giải pháp `OpenApiSecurityScheme` mở khóa giao diện ghim Token trực quan trên Swagger UI.
+*   Kiểm thử thông suốt toàn bộ luồng dữ liệu liên tầng (End-to-End API Testing) từ Auth, Cấp quyền Role, Đăng tin trung gian đến Nộp đơn ứng tuyển vật lý.
+
+### 📅 20/05/2026 - Giai đoạn 14: Tổng duyệt Tầng API và Đồng bộ Hệ thống dữ liệu
+*   Đồng bộ thành công cấu trúc thực thể `SeekerProfile` (Title, Experience, Education, SkillsSummary) thông qua EF Migration.
+*   Rà soát toàn diện danh mục các API Endpoint, chuẩn hóa thiết kế theo kiến trúc RESTful sẵn sàng cung cấp tài nguyên cho Frontend.
+
+### 📅 20/05/2026 - Giai đoạn 15: Hoàn tất 100% Tầng API Nghiệp vụ Hệ thống
+*   Bổ sung API lấy chi tiết bài viết công khai (`GET /api/job/{id}`) tích hợp cơ chế nạp eager-loading đa tầng tối ưu.
+*   Xây dựng `EmployerController` cùng giải pháp bảo mật chéo (Cross-tenant Validation) ngăn chặn rò rỉ dữ liệu khi cập nhật trạng thái đơn ứng tuyển.
+*   Chính thức nghiệm thu tầng Backend Clean Architecture, sẵn sàng cung cấp tài nguyên cho Frontend kết nối.
