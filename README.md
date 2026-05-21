@@ -111,3 +111,8 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
 *   Xây dựng cấu trúc màn hình `ApplicationsTracker.jsx` hiển thị lịch sử nộp CV dưới cấu trúc bảng lưới tinh tế, tối ưu trải nghiệm.
 *   Thiết lập Component phân tách màu sắc trạng thái (State-driven Badges) tương ứng với 5 cột mốc xử lý hồ sơ thực tế của doanh nghiệp.
 *   Đồng bộ kết nối API `/candidate/applications`, hỗ trợ tự động cập nhật tiến độ duyệt của nhà tuyển dụng theo thời gian thực.
+
+### 📅 21/05/2026 - Giai đoạn 19: Triển khai Giao diện Đăng tin tuyển dụng Đa tương tác (Post Job)
+*   Phát triển thành công màn hình `PostJob.jsx` hỗ trợ Doanh nghiệp thiết lập chiến dịch tuyển dụng toàn diện.
+*   Xây dựng giải pháp quản lý State động cho phép nhấp chọn/bỏ chọn Nhiều Địa Điểm và Nhiều Kỹ Năng dạng thẻ Badge (Multiple Tags System) trực quan.
+*   Kết nối đồng bộ API `POST /job`, tự động chuẩn hóa kiểu dữ liệu mảng nguyên thủy (`locationIds`, `skillIds`) trước khi đẩy xuống Entity Framework Core xử lý.
