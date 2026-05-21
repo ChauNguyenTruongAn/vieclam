@@ -141,6 +141,63 @@ namespace JobPortal.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Companies");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444444"),
+                            Address = "Khu Công Nghệ Cao, Quận 9, TP. Hồ Chí Minh",
+                            CompanyName = "FPT Software",
+                            CompanySize = "10,000+ nhân viên",
+                            Description = "Tập đoàn công nghệ và dịch vụ CNTT hàng đầu Việt Nam, cung cấp giải pháp chuyển đổi số toàn diện cho các đối tác toàn cầu.",
+                            IsVerified = true,
+                            LogoUrl = "https://img.vietnamworks.com/pictureprofile/vnw/logo_fpt_software.png",
+                            ShortDescription = "Tập đoàn công nghệ hàng đầu, tiên phong trong chuyển đổi số toàn cầu.",
+                            UserId = new Guid("22222222-2222-2222-2222-222222222222"),
+                            Website = "https://fpt-software.com"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444445"),
+                            Address = "Số 7 Đường Bằng Lăng 1, KĐT Vinhomes Riverside, Long Biên, Hà Nội",
+                            CompanyName = "Vingroup",
+                            CompanySize = "10,000+ nhân viên",
+                            CoverUrl = "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1200&auto=format&fit=crop&q=80",
+                            Description = "Vingroup là một trong những tập đoàn kinh tế tư nhân đa ngành lớn nhất Châu Á, tập trung phát triển với 3 nhóm hoạt động trọng tâm: Công nghệ – Công nghiệp, Thương mại Dịch vụ, Thiện nguyện Xã hội.",
+                            IsVerified = true,
+                            LogoUrl = "https://img.vietnamworks.com/pictureprofile/vnw/logo_vingroup.png",
+                            ShortDescription = "Tập đoàn kinh tế tư nhân đa ngành hàng đầu Việt Nam.",
+                            UserId = new Guid("22222222-2222-2222-2222-222222222223"),
+                            Website = "https://vingroup.net"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444446"),
+                            Address = "Tòa nhà Saigon Centre Tower 2, 67 Lê Lợi, Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+                            CompanyName = "Shopee Vietnam",
+                            CompanySize = "1,000 - 5,000 nhân viên",
+                            CoverUrl = "https://images.unsplash.com/photo-1557683316-973673baf926?w=1200&auto=format&fit=crop&q=80",
+                            Description = "Shopee là nền tảng thương mại điện tử hàng đầu tại Đông Nam Á và Đài Loan. Ra mắt năm 2015, Shopee mang đến trải nghiệm mua sắm trực tuyến dễ dàng, an toàn và nhanh chóng.",
+                            IsVerified = true,
+                            LogoUrl = "https://logodownload.org/wp-content/uploads/2020/09/shopee-logo-1.png",
+                            ShortDescription = "Nền tảng thương mại điện tử hàng đầu tại Đông Nam Á.",
+                            UserId = new Guid("22222222-2222-2222-2222-222222222224"),
+                            Website = "https://shopee.vn"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444447"),
+                            Address = "Tầng 8, Tòa nhà CornerStone, 16 Phan Chu Trinh, Hoàn Kiếm, Hà Nội",
+                            CompanyName = "Ernst & Young Vietnam (EY)",
+                            CompanySize = "1,000 - 2,000 nhân viên",
+                            CoverUrl = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80",
+                            Description = "EY là tổ chức hàng đầu thế giới về dịch vụ kiểm toán, thuế, giao dịch tài chính và tư vấn, xây dựng niềm tin vào các thị trường vốn và nền kinh tế toàn cầu.",
+                            IsVerified = true,
+                            LogoUrl = "https://logodownload.org/wp-content/uploads/2021/03/ey-ernst-young-logo-0.png",
+                            ShortDescription = "Một trong bốn hãng kiểm toán lớn nhất thế giới (Big Four).",
+                            UserId = new Guid("22222222-2222-2222-2222-222222222225"),
+                            Website = "https://www.ey.com/vi_vn"
+                        });
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.JobPost", b =>
@@ -208,6 +265,137 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasIndex("CompanyId");
 
                     b.ToTable("JobPosts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-1111-1111-1111-aaaaaaaaaaaa"),
+                            Benefits = "Mức lương cạnh tranh, thưởng tháng 13 + thưởng hiệu quả dự án. Bảo hiểm FPT Care cao cấp dành riêng cho nhân viên.",
+                            CategoryId = 1,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444444"),
+                            CreatedAt = new DateTime(2026, 5, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Phát triển các mô-đun dịch vụ RESTful API, tối ưu truy vấn SQL Server cho hệ thống Core Banking.",
+                            ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsNegotiable = false,
+                            JobLevel = 2,
+                            Quantity = 3,
+                            Requirements = "Có ít nhất 1-2 năm kinh nghiệm làm việc thực tế với ASP.NET Core, C#, EF Core. Nắm chắc kiến trúc OOP.",
+                            SalaryMax = 30000000m,
+                            SalaryMin = 15000000m,
+                            Status = 1,
+                            Title = "Chuyên Viên Phát Triển Hệ Thống Backend .NET Core",
+                            WorkType = 0
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-2222-2222-2222-bbbbbbbbbbbb"),
+                            Benefits = "Làm việc theo mô hình Hybrid linh hoạt 2 ngày tại văn phòng. Cơ hội đi Onsite làm việc trực tiếp tại thị trường Nhật Bản.",
+                            CategoryId = 1,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444444"),
+                            CreatedAt = new DateTime(2026, 5, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Xây dựng các Dashboard quản trị hệ thống phức tạp, tối ưu hóa tốc độ tải trang Core Web Vitals cho đối tác nước ngoài.",
+                            ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsNegotiable = false,
+                            JobLevel = 3,
+                            Quantity = 2,
+                            Requirements = "Thành thạo JavaScript/TypeScript, có kinh nghiệm sâu sắc về ReactJS (Hooks, Redux/Context API). Biết Tailwind là điểm cộng.",
+                            SalaryMax = 35000000m,
+                            SalaryMin = 18000000m,
+                            Status = 1,
+                            Title = "Frontend Developer (ReactJS / Tailwind CSS)",
+                            WorkType = 3
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-3333-3333-3333-cccccccccccc"),
+                            Benefits = "Mức lương thỏa thuận kịch trần theo năng lực thực tế. Thưởng cổ phiếu ESOP và trợ cấp thiết bị làm việc Macbook Pro.",
+                            CategoryId = 1,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444444"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Thiết kế kiến trúc hệ thống Microservices, thiết lập đường ống CI/CD tự động hóa hạ tầng đám mây AWS.",
+                            ExpirationDate = new DateTime(2026, 6, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsNegotiable = true,
+                            JobLevel = 4,
+                            Quantity = 1,
+                            Requirements = "Có kinh nghiệm sâu với Docker, Kubernetes, Jenkins hoặc GitHub Actions. Sở hữu chứng chỉ AWS là lợi thế lớn.",
+                            Status = 0,
+                            Title = "[Hỏa Tốc] Cloud DevOps Engineer (AWS / Docker)",
+                            WorkType = 0
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-2222-2222-2222-aaaaaaaaaaaa"),
+                            Benefits = "Hoa hồng hấp dẫn theo doanh số, thưởng nóng dự án. Nghỉ dưỡng hàng năm tại các cơ sở Vinpearl.",
+                            CategoryId = 5,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444445"),
+                            CreatedAt = new DateTime(2026, 5, 18, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Quản lý và điều hành đội ngũ kinh doanh dự án Vinhomes, hỗ trợ tư vấn khách hàng VIP, thúc đẩy doanh số bán hàng.",
+                            ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsNegotiable = false,
+                            JobLevel = 4,
+                            Quantity = 5,
+                            Requirements = "Tối thiểu 3 năm kinh nghiệm trong lĩnh vực Bất động sản, kỹ năng đàm phán thuyết phục tốt. Có khả năng chịu áp lực cao.",
+                            SalaryMax = 50000000m,
+                            SalaryMin = 20000000m,
+                            Status = 1,
+                            Title = "Trưởng Nhóm Kinh Doanh Bất Động Sản (Vinhomes)",
+                            WorkType = 0
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-3333-3333-3333-aaaaaaaaaaaa"),
+                            Benefits = "Môi trường trẻ trung năng động. Trợ cấp ăn trưa, trà chiều miễn phí tại văn phòng Shopee.",
+                            CategoryId = 2,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444446"),
+                            CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nghiên cứu từ khóa, tối ưu hóa on-page/off-page cho website Shopee.vn, theo dõi hiệu quả traffic và thứ hạng công cụ tìm kiếm.",
+                            ExpirationDate = new DateTime(2026, 7, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsNegotiable = false,
+                            JobLevel = 2,
+                            Quantity = 2,
+                            Requirements = "1-2 năm kinh nghiệm làm SEO chuyên sâu, sử dụng thành thạo Google Search Console, Ahrefs, Screaming Frog.",
+                            SalaryMax = 22000000m,
+                            SalaryMin = 12000000m,
+                            Status = 1,
+                            Title = "Chuyên Viên SEO Marketing - Thương Mại Điện Tử",
+                            WorkType = 0
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-4444-4444-4444-aaaaaaaaaaaa"),
+                            Benefits = "Đào tạo bài bản theo tiêu chuẩn Big 4 toàn cầu. Cơ hội thăng tiến lên Kiểm toán viên chính sau 1-2 năm.",
+                            CategoryId = 3,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444447"),
+                            CreatedAt = new DateTime(2026, 5, 16, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Hỗ trợ kiểm toán viên chính thực hiện quy trình kiểm toán tại doanh nghiệp khách hàng, đối chiếu chứng từ sổ sách kế toán.",
+                            ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsNegotiable = true,
+                            JobLevel = 1,
+                            Quantity = 10,
+                            Requirements = "Sinh viên mới tốt nghiệp hoặc dưới 1 năm kinh nghiệm chuyên ngành Kế toán, Kiểm toán, Tài chính. Tiếng Anh tốt.",
+                            Status = 1,
+                            Title = "Trợ Lý Kiểm Toán (Audit Assistant)",
+                            WorkType = 0
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-5555-5555-5555-aaaaaaaaaaaa"),
+                            Benefits = "Thời gian làm việc linh hoạt, 2 ngày hybrid. Bảo hiểm sức khỏe quốc tế.",
+                            CategoryId = 4,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444446"),
+                            CreatedAt = new DateTime(2026, 5, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Lập kế hoạch tuyển dụng, tìm kiếm ứng viên qua các kênh, thực hiện phỏng vấn vòng sơ loại cho các vị trí non-tech.",
+                            ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsNegotiable = false,
+                            JobLevel = 2,
+                            Quantity = 2,
+                            Requirements = "Tối thiểu 1 năm kinh nghiệm tuyển dụng. Kỹ năng giao tiếp và tạo thiện cảm tốt. Ưu tiên ứng viên từng làm headhunter.",
+                            SalaryMax = 25000000m,
+                            SalaryMin = 15000000m,
+                            Status = 1,
+                            Title = "Chuyên Viên Tuyển Dụng (Recruitment Executive)",
+                            WorkType = 3
+                        });
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Location", b =>
@@ -259,6 +447,9 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("FileName")
                         .IsRequired()
@@ -402,6 +593,46 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 6,
                             Name = "Docker / Devops"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Content Writing"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "SEO Marketing"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Corporate Finance"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Negotiation & Sales"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Name = "Recruitment"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Name = "Communication"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Name = "English"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Name = "Excel"
                         });
                 });
 
@@ -435,6 +666,62 @@ namespace JobPortal.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "admin@jobportal.com",
+                            PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
+                            Role = 1,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222222"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "hr@fpt.com",
+                            PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
+                            Role = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333333"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "an.nguyen@gmail.com",
+                            PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
+                            Role = 2,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222223"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "hr@vingroup.net",
+                            PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
+                            Role = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222224"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "hr@shopee.vn",
+                            PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
+                            Role = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222225"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "hr@ey.com",
+                            PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
+                            Role = 3,
+                            Status = 1
+                        });
                 });
 
             modelBuilder.Entity("JobPostLocation", b =>
@@ -450,6 +737,53 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasIndex("LocationsId");
 
                     b.ToTable("JobLocations", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-1111-1111-1111-aaaaaaaaaaaa"),
+                            LocationsId = 1
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-1111-1111-1111-aaaaaaaaaaaa"),
+                            LocationsId = 2
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("bbbbbbbb-2222-2222-2222-bbbbbbbbbbbb"),
+                            LocationsId = 1
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("bbbbbbbb-2222-2222-2222-bbbbbbbbbbbb"),
+                            LocationsId = 5
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("cccccccc-3333-3333-3333-cccccccccccc"),
+                            LocationsId = 1
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-2222-2222-2222-aaaaaaaaaaaa"),
+                            LocationsId = 2
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-3333-3333-3333-aaaaaaaaaaaa"),
+                            LocationsId = 1
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-4444-4444-4444-aaaaaaaaaaaa"),
+                            LocationsId = 2
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-5555-5555-5555-aaaaaaaaaaaa"),
+                            LocationsId = 1
+                        });
                 });
 
             modelBuilder.Entity("JobPostSkill", b =>
@@ -465,6 +799,93 @@ namespace JobPortal.Infrastructure.Migrations
                     b.HasIndex("SkillsId");
 
                     b.ToTable("JobSkills", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-1111-1111-1111-aaaaaaaaaaaa"),
+                            SkillsId = 1
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-1111-1111-1111-aaaaaaaaaaaa"),
+                            SkillsId = 3
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-1111-1111-1111-aaaaaaaaaaaa"),
+                            SkillsId = 6
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("bbbbbbbb-2222-2222-2222-bbbbbbbbbbbb"),
+                            SkillsId = 2
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("bbbbbbbb-2222-2222-2222-bbbbbbbbbbbb"),
+                            SkillsId = 12
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("cccccccc-3333-3333-3333-cccccccccccc"),
+                            SkillsId = 6
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-2222-2222-2222-aaaaaaaaaaaa"),
+                            SkillsId = 10
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-2222-2222-2222-aaaaaaaaaaaa"),
+                            SkillsId = 12
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-2222-2222-2222-aaaaaaaaaaaa"),
+                            SkillsId = 13
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-3333-3333-3333-aaaaaaaaaaaa"),
+                            SkillsId = 8
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-3333-3333-3333-aaaaaaaaaaaa"),
+                            SkillsId = 7
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-3333-3333-3333-aaaaaaaaaaaa"),
+                            SkillsId = 13
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-4444-4444-4444-aaaaaaaaaaaa"),
+                            SkillsId = 9
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-4444-4444-4444-aaaaaaaaaaaa"),
+                            SkillsId = 14
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-4444-4444-4444-aaaaaaaaaaaa"),
+                            SkillsId = 13
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-5555-5555-5555-aaaaaaaaaaaa"),
+                            SkillsId = 11
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-5555-5555-5555-aaaaaaaaaaaa"),
+                            SkillsId = 12
+                        });
                 });
 
             modelBuilder.Entity("JobPortal.Domain.Entities.Application", b =>
