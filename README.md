@@ -116,3 +116,44 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
 *   Phát triển thành công màn hình `PostJob.jsx` hỗ trợ Doanh nghiệp thiết lập chiến dịch tuyển dụng toàn diện.
 *   Xây dựng giải pháp quản lý State động cho phép nhấp chọn/bỏ chọn Nhiều Địa Điểm và Nhiều Kỹ Năng dạng thẻ Badge (Multiple Tags System) trực quan.
 *   Kết nối đồng bộ API `POST /job`, tự động chuẩn hóa kiểu dữ liệu mảng nguyên thủy (`locationIds`, `skillIds`) trước khi đẩy xuống Entity Framework Core xử lý.
+
+
+### 📅 21/05/2026 - Giai đoạn 20: Phát triển Dashboard Hàng đợi kiểm duyệt cho Quản trị viên (Admin Portal)
+*   Xây dựng màn hình back-office `AdminDashboard.jsx` phục vụ công tác thanh tra chất lượng dữ liệu bài đăng tuyển dụng trực quan.
+*   Tích hợp giải pháp Prompt Modal thu thập lý do từ chối tương tác chéo, thực thi logic bắt buộc chuỗi văn bản phản hồi lý do thực tế.
+*   Liên kết đồng bộ API `/admin/jobs/pending` và cấu hình hệ thống Router bảo mật, khép kín 100% vòng đời của một bài đăng tuyển dụng trên hệ thống.
+
+### 📅 21/05/2026 - Giai đoạn 22: Đồng bộ Trạng thái Navbar và Khởi tạo Cơ chế Phân rã Giao diện Động
+* Tái cấu trúc thành công màn hình `MainLayout.jsx`, loại bỏ hoàn toàn các điểm hard-code nút bấm tĩnh lỗi thời.
+* Thiết lập cơ chế kiểm tra Token lồng ghép (Token-state Hydration) từ `LocalStorage` phục vụ quá trình kết xuất giao diện tức thời.
+* Bổ sung cụm tính năng đăng xuất (Clearance Logout Action) kết hợp bộ lọc phân quyền hiển thị thanh Menu thông minh riêng biệt theo đúng 3 vai trò (`Admin`/`Employer`/`Candidate`).
+
+### 📅 21/05/2026 - Giai đoạn 23: Tái cấu trúc Hệ thống Phân quyền Seeker và Phát triển Module Quản lý CV
+* Khớp nối và đồng bộ 100% cấu trúc Danh mục vai trò mới từ Backend tuần tự theo Schema: `Admin = 1`, `Seeker = 2`, `Employer = 3`.
+* Xây dựng màn hình quản lý tài nguyên cá nhân `ProfilePage.jsx` dành riêng cho vai trò `Seeker`.
+* Tích hợp thành công giải pháp đóng gói File nhị phân `Multipart FormData` kết nối thông suốt với bộ Endpoint của Backend (`/seeker/resumes/upload`), hỗ trợ các thao tác Thiết lập hồ sơ mặc định và thanh trừng CV an toàn.
+
+### 📅 21/05/2026 - Giai đoạn 24: Chuẩn hóa Hệ thống Đa ngành, Giao diện Light Mode, Bộ lọc Tìm kiếm Nâng cao & Trang Giới thiệu Doanh nghiệp
+*   **API Chi tiết Doanh nghiệp (Company details API):** Xây dựng `CompanyController.cs` và service frontend `companyApi.js` cung cấp dữ liệu về công ty và danh sách các công việc đang tuyển dụng ở trạng thái `Published`.
+*   **Nâng cấp Seed dữ liệu đa ngành:** Thêm dữ liệu seed thực tế cho các doanh nghiệp lớn (Vingroup, Shopee, EY Vietnam) thuộc các lĩnh vực (Sales, Marketing, Kiểm toán, HR) trong `JobPortalDbContext.cs` cùng liên kết đầy đủ các bảng trung gian (`JobSkills`, `JobLocations`).
+*   **Tìm kiếm đa dạng & Mở rộng từ khóa:** Tối ưu hóa `JobService.cs` tìm kiếm keyword theo tên doanh nghiệp, kỹ năng, địa điểm, ngành nghề.
+*   **Tái thiết kế Giao diện Light Mode:** Chuyển đổi toàn bộ giao diện từ màu tối sang Light Mode tươi sáng với dải màu chuyển sắc (mesh gradients) tinh tế, hiện đại, thân thiện người dùng trên trang chủ (`HomePage.jsx`), trang danh sách việc làm (`JobsPage.jsx`), và trang chi tiết việc làm (`JobDetailPage.jsx`).
+*   **Trình bộ lọc tìm kiếm nâng cao (Sidebar Filter):** Nâng cấp `JobsPage.jsx` với sidebar lọc đa chiều (ngành nghề, địa điểm, cấp bậc, hình thức) đồng bộ trực tiếp lên URL qua `useSearchParams`.
+*   **Nâng cấp thẻ JobCard & Chi tiết:** Bổ sung hiển thị cấp bậc/hình thức tiếng Việt, hạn nộp hồ sơ, thời gian đăng tuyển và tích hợp liên kết đến trang giới thiệu công ty (`/companies/:id`).
+*   **Trang chi tiết Doanh nghiệp (Company Page):** Phát triển màn hình `CompanyPage.jsx` hiển thị đầy đủ cover ảnh, logo, thông tin liên hệ, quy mô nhân sự, trạng thái xác thực và danh sách tin tuyển dụng của riêng doanh nghiệp đó.
+*   **Kỹ năng dạng Tag Chips:** Cải tiến trường nhập kỹ năng trong `ProfilePage.jsx` thành giao diện nhập tag tương tác mượt mà (tag chips), tự động xử lý chuẩn hóa chuỗi comma-separated lưu trữ trong Database.
+
+### 📅 21/05/2026 - Giai đoạn 25: Hoàn thiện Ảnh đại diện Tương tác, Khắc phục lỗi Tải tệp CV và Cấu hình Máy chủ lưu trữ tĩnh
+*   **Bật static files ở Server:** Thêm `app.UseStaticFiles()` vào `Program.cs` của API backend để cho phép truy cập tệp tĩnh từ thư mục `wwwroot` (như file CV và ảnh đại diện).
+*   **Khởi tạo thư mục tĩnh vật lý:** Tạo cấu trúc thư mục `wwwroot/avatars` và `wwwroot/resumes` trực tiếp trên Server để giải quyết triệt để cảnh báo `The WebRootPath was not found` của .NET Core Middleware khi khởi động ứng dụng.
+*   **Khắc phục lỗi Tải CV và Xung đột Khóa ngoại CSDL:**
+    *   Cấu hình rõ ràng header `"Content-Type": "multipart/form-data"` cho API `uploadResume` trong `profileApi.js`, khắc phục lỗi model validation `The File field is required` ở backend do mặc định truyền kiểu JSON.
+    *   Sửa lỗi 500 khi lưu CV vào CSDL do xung đột khóa ngoại (`FK_Resumes_SeekerProfiles_SeekerProfileId`) bằng cách gán liên kết điều hướng thực thể `SeekerProfile = profile` khi tạo mới `Resume` trong `ApplicationService.cs`.
+*   **Xây dựng tính năng Tải ảnh đại diện (Avatar Upload):**
+    *   Tạo mới `UploadAvatarDto` và triển khai phương thức `UploadAvatarAsync` trong `ProfileService.cs` để xác thực định dạng ảnh (`.jpg`, `.jpeg`, `.png`), giới hạn dung lượng < 2MB và lưu vật lý vào thư mục `wwwroot/avatars`.
+    *   Bổ sung endpoint `POST /api/candidate/avatar` trong `CandidateController.cs`.
+*   **Nâng cấp Giao diện Profile cá nhân (`ProfilePage.jsx`):**
+    *   Thiết kế lại khối Avatar: Di chuột vào hiển thị lớp phủ mờ với biểu tượng Camera và chữ "Thay đổi ảnh".
+    *   Tích hợp chọn file ảnh ẩn, tự động gửi ảnh lên API backend khi được chọn kèm hiệu ứng xoay tròn (loading spinner) đè lên ảnh khi đang tải lên.
+    *   Sắp xếp lại huy hiệu "Ứng viên" (Role badge) nằm nhỏ gọn ở góc phải bên dưới của vòng tròn ảnh đại diện.
+    *   Xây dựng hàm helper `getFullUrl` ở client để tự động chuyển các đường dẫn file tương đối nhận từ server (`/resumes/...`, `/avatars/...`) thành đường dẫn URL tuyệt đối trỏ tới Host backend, sửa triệt để lỗi 404 khi tải/xem CV.
