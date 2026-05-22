@@ -156,4 +156,24 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
     *   Thiết kế lại khối Avatar: Di chuột vào hiển thị lớp phủ mờ với biểu tượng Camera và chữ "Thay đổi ảnh".
     *   Tích hợp chọn file ảnh ẩn, tự động gửi ảnh lên API backend khi được chọn kèm hiệu ứng xoay tròn (loading spinner) đè lên ảnh khi đang tải lên.
     *   Sắp xếp lại huy hiệu "Ứng viên" (Role badge) nằm nhỏ gọn ở góc phải bên dưới của vòng tròn ảnh đại diện.
-    *   Xây dựng hàm helper `getFullUrl` ở client để tự động chuyển các đường dẫn file tương đối nhận từ server (`/resumes/...`, `/avatars/...`) thành đường dẫn URL tuyệt đối trỏ tới Host backend, sửa triệt để lỗi 404 khi tải/xem CV.
+    *   Xây dựng hàm helper `getFullUrl` ở client để tự động chuyển các đường dẫn file tương đối nhận từ server (`/resumes/...`, `/avatars/...`) thành đường dẫn URL tuyệt đối trỏ tới Host backend, sửa triệt để lỗi 404 khi tải/xem CV.
+
+### 📅 22/05/2026 - Giai đoạn 26: Hoàn thiện Bảng điều khiển tuyển dụng (Employer Dashboard) & Cấu hình Hồ sơ Công ty
+*   **Tạo API Bảng điều khiển Nhà tuyển dụng (Employer Dashboard API):**
+    *   Đăng ký thêm DTO `UploadCompanyFileDto` phục vụ việc nhận file logo/cover gửi từ client.
+    *   Mở rộng `UpdateEmployerProfileDto` bổ sung `CoverUrl`, `ShortDescription`, và `CompanySize`.
+    *   Cập nhật `IProfileService.cs` và `ProfileService.cs` triển khai `UploadCompanyLogoAsync` và `UploadCompanyCoverAsync` để lưu trữ ảnh bìa và logo của doanh nghiệp trực tiếp vào thư mục vật lý `wwwroot/logos` và `wwwroot/covers`.
+    *   Hỗ trợ tự động khởi tạo (auto-initialize) bản ghi hồ sơ `Company` mặc định nếu nhà tuyển dụng chưa có thông tin công ty để tránh lỗi tham chiếu null khi truy cập.
+    *   Bổ sung phương thức `GetEmployerJobsAsync` trong `JobService.cs` và `GetApplicationsForEmployerAsync` trong `ApplicationService.cs` phục vụ thống kê tin đăng tuyển kèm số lượng hồ sơ nộp, danh sách thông tin ứng viên chi tiết cùng đường dẫn tải CV.
+    *   Bổ sung đầy đủ các endpoint phục vụ nhà tuyển dụng (`/profile`, `/logo`, `/cover`, `/jobs`, `/applications`) trong `EmployerController.cs`.
+*   **Sửa lỗi lệch API kiểm duyệt kiểm duyệt bài đăng (Admin Job Approval Mismatch):**
+    *   Cấu hình đồng bộ `adminApi.js` thay thế đường dẫn `/admin/jobs/${id}/review` cũ bằng `/admin/jobs/${id}/approve` chính xác của backend.
+    *   Map dữ liệu duyệt tin (`"Approved"` -> `1`, `"Rejected"` -> `3`) khớp hoàn toàn với cấu trúc enum `JobStatus` của backend.
+*   **Xây dựng Bảng điều khiển tuyển dụng cao cấp (`EmployerDashboard.jsx`):**
+    *   Thiết kế màn hình Dashboard hiện đại với dải màu gradient sống động, bo góc tinh tế, hiển thị thống kê nhanh (Tin tuyển dụng đang mở, Đơn tuyển chờ duyệt, Hồ sơ mới...).
+    *   **Tab 1 - Tin tuyển dụng đã đăng (Posted Jobs):** Danh sách các tin tuyển dụng, hiển thị trực quan trạng thái kiểm duyệt (Hoạt động, Chờ duyệt, Bị từ chối, Hết hạn). Nếu tin tuyển dụng bị Admin từ chối, hệ thống tự động tách xuất và hiển thị banner đỏ nêu rõ lý do từ chối phản hồi từ quản trị viên.
+    *   **Tab 2 - Quản lý đơn ứng tuyển (Applications Tracker):** Liệt kê chi tiết danh sách ứng viên nộp hồ sơ, thời gian nộp, hỗ trợ xem/tải CV trực tiếp, và dropdown cập nhật trạng thái hồ sơ (Mới nộp, Đã xem, Đã liên hệ, Phỏng vấn, Đề nghị nhận việc, Từ chối).
+    *   **Tab 3 - Hồ sơ doanh nghiệp (Company Settings):** Form tùy chỉnh thông tin công ty (Tên, quy mô, website, trụ sở chính, mô tả chi tiết), kết hợp khu vực thay đổi Logo & Ảnh bìa (Cover) tương tác click-to-upload trực quan kèm hiệu ứng chờ xoay tròn (loading spinner) khi đang tải file lên server.
+*   **Tích hợp đồng bộ địa chỉ tệp tĩnh (Asset URL Resolution):**
+    *   Đăng ký tuyến đường `/employer/dashboard` trỏ về component `EmployerDashboard` trong `App.jsx`.
+    *   Sử dụng helper `getFullUrl` tại các component `JobCard.jsx`, `JobDetailPage.jsx`, `CompanyPage.jsx` và `EmployerDashboard.jsx` để tự động bổ sung tiền tố host backend cho `logoUrl` và `coverUrl` tĩnh lưu trữ trên server, loại bỏ triệt để lỗi ảnh logo hay ảnh bìa bị lỗi hiển thị (404).
