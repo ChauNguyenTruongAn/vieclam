@@ -177,3 +177,8 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
 *   **Tích hợp đồng bộ địa chỉ tệp tĩnh (Asset URL Resolution):**
     *   Đăng ký tuyến đường `/employer/dashboard` trỏ về component `EmployerDashboard` trong `App.jsx`.
     *   Sử dụng helper `getFullUrl` tại các component `JobCard.jsx`, `JobDetailPage.jsx`, `CompanyPage.jsx` và `EmployerDashboard.jsx` để tự động bổ sung tiền tố host backend cho `logoUrl` và `coverUrl` tĩnh lưu trữ trên server, loại bỏ triệt để lỗi ảnh logo hay ảnh bìa bị lỗi hiển thị (404).
+
+### 📅 22/05/2026 - Giai đoạn 27: Sửa lỗi Đăng tin Tuyển dụng, Tối ưu chuyển hướng Đăng nhập & Chuẩn hóa Hệ thống Toast
+*   **Sửa lỗi Đăng tin (Model Binding Enum):** Sửa đổi Frontend trong `PostJob.jsx` truyền giá trị Enum dưới dạng chuỗi (String, e.g. `"Fresher"`, `"FullTime"`) thay vì số nguyên (Integer). Việc này giúp khớp hoàn toàn với `JsonStringEnumConverter` đã đăng ký ở backend `Program.cs`, loại bỏ triệt để lỗi `400 Bad Request` và lỗi `"The request field is required."`.
+*   **Tối ưu hóa chuyển hướng Đăng nhập:** Loại bỏ block `setTimeout` trì hoãn 1 giây khi đăng nhập thành công trong `AuthPage.jsx`. Trạng thái đăng nhập được cập nhật đồng bộ ngay lập tức và tự động chuyển hướng tức thì sang dashboard phù hợp mà không gây cảm giác gián đoạn hay lag.
+*   **Chuẩn hóa thông báo lỗi qua Toast (Tránh trùng lặp):** Di chuyển và chuẩn hóa toàn bộ các thông báo trong `EmployerDashboard.jsx` sang hook `useToast` toàn cục. Loại bỏ các dòng `showToast` báo lỗi thủ công tại block `catch` của `EmployerDashboard.jsx`, `ProfilePage.jsx`, và `AuthPage.jsx`, giúp hiển thị chính xác duy nhất một thông báo lỗi duyên dáng được xử lý tập trung bởi interceptor của `axiosClient.js`.

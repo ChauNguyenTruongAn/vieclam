@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { employerApi } from "../services/employerApi";
 import { useAuth } from "../contexts/AuthContext";
+import { useToast } from "../contexts/ToastContext";
 
 const EmployerDashboard = () => {
   const navigate = useNavigate();
@@ -20,15 +21,7 @@ const EmployerDashboard = () => {
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
 
-  // State for Toast Notifications
-  const [toast, setToast] = useState({ show: false, message: "", type: "success" });
-
-  const showToast = (message, type = "success") => {
-    setToast({ show: true, message, type });
-    setTimeout(() => {
-      setToast((prev) => ({ ...prev, show: false }));
-    }, 4000);
-  };
+  const { showToast } = useToast();
 
   // Helper helper to get static file URLs
   const getFullUrl = (path) => {
@@ -52,7 +45,6 @@ const EmployerDashboard = () => {
       setApplications(appsData || []);
     } catch (error) {
       console.error("Error loading dashboard data:", error);
-      showToast("Không thể tải dữ liệu bảng điều khiển. Vui lòng thử lại!", "danger");
     } finally {
       setLoading(false);
     }
@@ -84,7 +76,6 @@ const EmployerDashboard = () => {
       showToast("Cập nhật thông tin công ty thành công!");
     } catch (error) {
       console.error(error);
-      showToast("Lưu thông tin thất bại. Vui lòng kiểm tra lại!", "danger");
     } finally {
       setSavingSettings(false);
     }
@@ -110,7 +101,6 @@ const EmployerDashboard = () => {
       showToast("Cập nhật Logo công ty thành công!");
     } catch (error) {
       console.error(error);
-      showToast("Tải ảnh logo lên thất bại!", "danger");
     } finally {
       setUploadingLogo(false);
     }
@@ -136,7 +126,6 @@ const EmployerDashboard = () => {
       showToast("Cập nhật ảnh bìa công ty thành công!");
     } catch (error) {
       console.error(error);
-      showToast("Tải ảnh bìa lên thất bại!", "danger");
     } finally {
       setUploadingCover(false);
     }
@@ -164,7 +153,6 @@ const EmployerDashboard = () => {
       showToast("Cập nhật trạng thái xử lý hồ sơ thành công!");
     } catch (error) {
       console.error(error);
-      showToast("Cập nhật trạng thái thất bại!", "danger");
     }
   };
 
@@ -187,20 +175,6 @@ const EmployerDashboard = () => {
 
   return (
     <div className="container-custom py-10 min-h-screen">
-      {/* Toast Notification */}
-      {toast.show && (
-        <div
-          className={`fixed bottom-5 right-5 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl transition-all duration-300 transform scale-100 ${
-            toast.type === "success"
-              ? "bg-emerald-500 text-white"
-              : "bg-rose-500 text-white"
-          }`}
-        >
-          <span>{toast.type === "success" ? "✓" : "⚠️"}</span>
-          <p className="text-sm font-bold">{toast.message}</p>
-        </div>
-      )}
-
       {/* Header Banner Section */}
       <div className="relative bg-gradient-to-r from-primary-700 via-primary-600 to-indigo-600 text-white rounded-3xl p-8 md:p-10 mb-8 shadow-lg overflow-hidden">
         <div className="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full blur-3xl transform translate-x-12 -translate-y-12"></div>
