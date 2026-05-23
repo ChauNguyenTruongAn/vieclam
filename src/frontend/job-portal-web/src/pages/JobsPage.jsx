@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Search, Filter, X, Trash2 } from "lucide-react";
+import { Search, Filter, X, Trash2, LayoutGrid, List } from "lucide-react";
 import { jobApi } from "../services/jobApi";
 import { masterDataApi } from "../services/masterDataApi";
+import { useAuth } from "../contexts/AuthContext";
+import { profileApi } from "../services/profileApi";
 import JobCard from "../components/JobCard";
 
 const JOB_LEVELS = [
@@ -23,16 +25,21 @@ const WORK_TYPES = [
 
 const JobsPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { user } = useAuth();
 
-  // States quản lý danh sách việc làm
+  // States quản lý danh sách việc làm và hiển thị
   const [jobs, setJobs] = useState([]);
   const [totalItems, setTotalItems] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [viewMode, setViewMode] = useState(() => localStorage.getItem("jobsViewMode") || "list");
 
-  // States quản lý bộ lọc để hiển thị trong select/input
+  // States bộ lọc ngành nghề & địa điểm
   const [categories, setCategories] = useState([]);
   const [locations, setLocations] = useState([]);
+  
+  // State kỹ năng ứng viên để tính độ tương thích
+  const [candidateSkills, setCandidateSkills] = useState(null);
 
   // Trích xuất các tham số từ URL
   const keyword = searchParams.get("keyword") || "";
@@ -40,7 +47,30 @@ const JobsPage = () => {
   const categoryId = searchParams.get("categoryId") || "";
   const jobLevel = searchParams.get("jobLevel") || "";
   const workType = searchParams.get("workType") || "";
+  const minSalary = searchParams.get("minSalary") || "";
   const pageNumber = parseInt(searchParams.get("pageNumber") || "1");
+
+  // Đồng bộ viewMode vào localStorage
+  useEffect(() => {
+    localStorage.setItem("jobsViewMode", viewMode);
+  }, [viewMode]);
+
+  // Tải kỹ năng của ứng viên
+  useEffect(() => {
+    const fetchCandidateSkills = async () => {
+      if (user && user.role === "Candidate") {
+        try {
+          const profileData = await profileApi.getMyProfile();
+          if (profileData && profileData.skillsSummary) {
+            setCandidateSkills(profileData.skillsSummary);
+          }
+        } catch (error) {
+          console.error("Lỗi khi tải kỹ năng ứng viên:", error);
+        }
+      }
+    };
+    fetchCandidateSkills();
+  }, [user]);
 
   // Load danh mục & địa điểm làm dữ liệu cho bộ lọc
   useEffect(() => {
@@ -70,8 +100,9 @@ const JobsPage = () => {
           categoryId: categoryId ? parseInt(categoryId) : undefined,
           jobLevel: jobLevel !== "" ? parseInt(jobLevel) : undefined,
           workType: workType !== "" ? parseInt(workType) : undefined,
+          minSalary: minSalary !== "" ? parseInt(minSalary) : undefined,
           pageNumber,
-          pageSize: 5 // Hiển thị 5 bài/trang để dễ kiểm chứng phân trang
+          pageSize: 6 // Phân bổ 6 bài/trang để đều cho cả grid (2-3 cột) và list
         };
 
         const response = await jobApi.searchJobs(queryParams);
@@ -86,7 +117,7 @@ const JobsPage = () => {
     };
 
     fetchJobs();
-  }, [keyword, locationId, categoryId, jobLevel, workType, pageNumber]);
+  }, [keyword, locationId, categoryId, jobLevel, workType, minSalary, pageNumber]);
 
   // Cập nhật tham số tìm kiếm động lên URL
   const updateFilter = (name, value) => {
@@ -113,9 +144,33 @@ const JobsPage = () => {
     setSearchParams(nextParams);
   };
 
+  const isFiltered = keyword || locationId || categoryId || jobLevel || workType || minSalary;
+
   return (
-    <div className="bg-slate-50/50 min-h-screen py-10">
+    <div className="bg-slate-50/50 min-h-screen py-8">
       <div className="container-custom">
+        {/* Banner thống kê thị trường việc làm */}
+        <div className="bg-white rounded-3xl p-6 border border-slate-100/70 shadow-sm mb-8 flex flex-col md:flex-row justify-between items-center gap-6 animate-fade-in">
+          <div className="flex-1">
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Thị Trường Việc Làm Hôm Nay</h1>
+            <p className="text-sm text-slate-500 mt-1">Cập nhật liên tục cơ hội việc làm mới và phù hợp nhất từ doanh nghiệp.</p>
+          </div>
+          <div className="flex items-center gap-4 flex-wrap md:flex-nowrap w-full md:w-auto">
+            <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex-1 min-w-[125px] text-center shadow-2xs">
+              <div className="text-xl font-black text-primary-600">12,550+</div>
+              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Việc làm mới</div>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex-1 min-w-[125px] text-center shadow-2xs">
+              <div className="text-xl font-black text-indigo-600">850+</div>
+              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Nhà tuyển dụng</div>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex-1 min-w-[125px] text-center shadow-2xs">
+              <div className="text-xl font-black text-rose-500">98%</div>
+              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Lượt phản hồi</div>
+            </div>
+          </div>
+        </div>
+
         {/* Layout hai cột: Trái Sidebar, Phải kết quả */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           
@@ -126,7 +181,7 @@ const JobsPage = () => {
                 <h2 className="text-base font-bold text-slate-800 flex items-center gap-2">
                   <Filter className="w-4 h-4 text-primary-600" /> Bộ lọc tìm kiếm
                 </h2>
-                {(keyword || locationId || categoryId || jobLevel || workType) && (
+                {isFiltered && (
                   <button
                     onClick={handleClearFilters}
                     className="text-xs font-bold text-rose-600 hover:text-rose-700 transition-colors cursor-pointer flex items-center gap-1"
@@ -145,7 +200,7 @@ const JobsPage = () => {
                     placeholder="Tên công việc, công ty..."
                     value={keyword}
                     onChange={(e) => updateFilter("keyword", e.target.value)}
-                    className="w-full pl-3 pr-8 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 text-sm transition-all"
+                    className="w-full pl-3 pr-8 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-slate-850 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 text-sm transition-all"
                   />
                   {keyword && (
                     <button
@@ -192,7 +247,25 @@ const JobsPage = () => {
                 </select>
               </div>
 
-              {/* Bộ lọc 4: Cấp bậc */}
+              {/* Bộ lọc 4: Lương tối thiểu */}
+              <div className="flex flex-col gap-2">
+                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Lương tối thiểu</label>
+                <select
+                  value={minSalary}
+                  onChange={(e) => updateFilter("minSalary", e.target.value)}
+                  className="w-full px-3 py-2.5 bg-slate-50/50 border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 text-sm cursor-pointer transition-all font-semibold"
+                >
+                  <option value="">Tất cả mức lương</option>
+                  <option value="5000000">Từ 5 triệu</option>
+                  <option value="10000000">Từ 10 triệu</option>
+                  <option value="15000000">Từ 15 triệu</option>
+                  <option value="20000000">Từ 20 triệu</option>
+                  <option value="30000000">Từ 30 triệu</option>
+                  <option value="50000000">Từ 50 triệu</option>
+                </select>
+              </div>
+
+              {/* Bộ lọc 5: Cấp bậc */}
               <div className="flex flex-col gap-2">
                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Cấp bậc chuyên môn</label>
                 <select
@@ -209,7 +282,7 @@ const JobsPage = () => {
                 </select>
               </div>
 
-              {/* Bộ lọc 5: Hình thức làm việc */}
+              {/* Bộ lọc 6: Hình thức làm việc */}
               <div className="flex flex-col gap-2">
                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Hình thức làm việc</label>
                 <select
@@ -240,16 +313,42 @@ const JobsPage = () => {
                   Tìm thấy <span className="text-primary-600 font-bold">{totalItems}</span> cơ hội việc làm tuyển dụng
                 </p>
               </div>
+
+              {/* View Switcher */}
+              <div className="flex bg-slate-50 p-1 rounded-xl border border-slate-150 gap-1 flex-shrink-0">
+                <button
+                  onClick={() => setViewMode("list")}
+                  className={`p-2 rounded-lg transition-all cursor-pointer ${
+                    viewMode === "list"
+                      ? "bg-white text-primary-600 shadow-xs scale-100 font-bold"
+                      : "text-slate-400 hover:text-slate-600"
+                  }`}
+                  title="Xem dạng danh sách"
+                >
+                  <List className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode("grid")}
+                  className={`p-2 rounded-lg transition-all cursor-pointer ${
+                    viewMode === "grid"
+                      ? "bg-white text-primary-600 shadow-xs scale-100 font-bold"
+                      : "text-slate-400 hover:text-slate-600"
+                  }`}
+                  title="Xem dạng lưới"
+                >
+                  <LayoutGrid className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
-            {/* List việc làm */}
+            {/* List/Grid việc làm */}
             {loading ? (
-              <div className="bg-white border border-slate-100 rounded-3xl p-16 flex flex-col items-center justify-center gap-4">
+              <div className="bg-white border border-slate-100 rounded-3xl p-16 flex flex-col items-center justify-center gap-4 shadow-sm">
                 <div className="w-8 h-8 border-3 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
                 <p className="text-slate-500 text-xs font-bold">Đang cập nhật danh sách việc làm...</p>
               </div>
             ) : jobs.length === 0 ? (
-              <div className="bg-white border border-slate-100 rounded-3xl p-16 text-center flex flex-col items-center justify-center gap-3">
+              <div className="bg-white border border-slate-100 rounded-3xl p-16 text-center flex flex-col items-center justify-center gap-3 shadow-sm">
                 <div className="w-14 h-14 bg-slate-50 rounded-full flex items-center justify-center text-slate-400 shadow-inner">
                   <Search className="w-6 h-6" />
                 </div>
@@ -259,9 +358,9 @@ const JobsPage = () => {
                 </p>
               </div>
             ) : (
-              <div className="flex flex-col gap-4">
+              <div className={viewMode === "grid" ? "grid grid-cols-1 md:grid-cols-2 gap-4 animate-slide-up" : "flex flex-col gap-4 animate-slide-up"}>
                 {jobs.map((job) => (
-                  <JobCard key={job.id} job={job} />
+                  <JobCard key={job.id} job={job} variant={viewMode} userSkills={candidateSkills} />
                 ))}
               </div>
             )}
