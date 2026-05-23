@@ -184,6 +184,20 @@ const EmployerDashboard = () => {
   const totalAppsCount = applications.length;
   const newAppsCount = applications.filter((a) => a.status === "New").length;
 
+  const calculateMatchScore = (candSkills, jobSkills) => {
+    if (!jobSkills || jobSkills.length === 0) return 100;
+    const normJobSkills = jobSkills.map(s => s.toLowerCase().trim());
+    
+    const normCandSkills = typeof candSkills === 'string'
+      ? candSkills.split(',').map(s => s.toLowerCase().trim()).filter(Boolean)
+      : (Array.isArray(candSkills) ? candSkills.map(s => s.toLowerCase().trim()) : []);
+
+    if (normCandSkills.length === 0) return 0;
+
+    const matched = normJobSkills.filter(skill => normCandSkills.includes(skill)).length;
+    return Math.round((matched / jobSkills.length) * 100);
+  };
+
   return (
     <div className="container-custom py-10 min-h-screen">
       {/* Header Banner Section */}
@@ -518,10 +532,11 @@ const EmployerDashboard = () => {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
-                    <thead>
+                     <thead>
                       <tr className="border-b border-slate-100 text-xs font-black text-slate-400 uppercase tracking-wider">
                         <th className="py-4 px-3">Ứng viên</th>
                         <th className="py-4 px-3">Vị trí nộp</th>
+                        <th className="py-4 px-3">Độ tương thích</th>
                         <th className="py-4 px-3">Thời gian</th>
                         <th className="py-4 px-3">CV đính kèm</th>
                         <th className="py-4 px-3 text-right">Trạng thái xử lý</th>
@@ -541,6 +556,32 @@ const EmployerDashboard = () => {
                             <span className="font-bold text-slate-700 line-clamp-1">
                               {app.jobTitle}
                             </span>
+                          </td>
+                          <td className="py-4 px-3">
+                            {(() => {
+                              const score = calculateMatchScore(app.candidateSkills, app.jobSkills);
+                              let colorClass = "text-rose-650 bg-rose-50 border-rose-100";
+                              if (score >= 80) colorClass = "text-emerald-700 bg-emerald-50 border-emerald-100";
+                              else if (score >= 50) colorClass = "text-amber-700 bg-amber-50 border-amber-100";
+                              
+                              return (
+                                <div className="flex items-center gap-2">
+                                  <span className={`inline-flex items-center justify-center w-9 h-9 rounded-full border text-xs font-black shadow-2xs ${colorClass}`}>
+                                    {score}%
+                                  </span>
+                                  <div className="flex-grow max-w-[80px]">
+                                    <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden border border-slate-200/50">
+                                      <div
+                                        className={`h-full rounded-full ${
+                                          score >= 80 ? "bg-emerald-600" : score >= 50 ? "bg-amber-500" : "bg-rose-500"
+                                        }`}
+                                        style={{ width: `${score}%` }}
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+                              );
+                            })()}
                           </td>
                           <td className="py-4 px-3 text-slate-500 text-xs">
                             {new Date(app.appliedAt).toLocaleDateString("vi-VN")}
