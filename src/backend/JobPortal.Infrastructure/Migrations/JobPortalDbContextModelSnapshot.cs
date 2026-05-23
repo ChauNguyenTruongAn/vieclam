@@ -95,6 +95,31 @@ namespace JobPortal.Infrastructure.Migrations
                         {
                             Id = 5,
                             Name = "Kinh doanh / Bán hàng"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Thiết kế đồ họa / UI-UX"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "Dịch vụ khách hàng / CSKH"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Name = "Ngân hàng / Tài chính"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Name = "Giáo dục / Đào tạo"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Name = "Logistics / Chuỗi cung ứng"
                         });
                 });
 
@@ -119,6 +144,9 @@ namespace JobPortal.Infrastructure.Migrations
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsLocked")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("IsVerified")
                         .HasColumnType("bit");
@@ -149,7 +177,9 @@ namespace JobPortal.Infrastructure.Migrations
                             Address = "Khu Công Nghệ Cao, Quận 9, TP. Hồ Chí Minh",
                             CompanyName = "FPT Software",
                             CompanySize = "10,000+ nhân viên",
+                            CoverUrl = "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80",
                             Description = "Tập đoàn công nghệ và dịch vụ CNTT hàng đầu Việt Nam, cung cấp giải pháp chuyển đổi số toàn diện cho các đối tác toàn cầu.",
+                            IsLocked = false,
                             IsVerified = true,
                             LogoUrl = "https://img.vietnamworks.com/pictureprofile/vnw/logo_fpt_software.png",
                             ShortDescription = "Tập đoàn công nghệ hàng đầu, tiên phong trong chuyển đổi số toàn cầu.",
@@ -164,6 +194,7 @@ namespace JobPortal.Infrastructure.Migrations
                             CompanySize = "10,000+ nhân viên",
                             CoverUrl = "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1200&auto=format&fit=crop&q=80",
                             Description = "Vingroup là một trong những tập đoàn kinh tế tư nhân đa ngành lớn nhất Châu Á, tập trung phát triển với 3 nhóm hoạt động trọng tâm: Công nghệ – Công nghiệp, Thương mại Dịch vụ, Thiện nguyện Xã hội.",
+                            IsLocked = false,
                             IsVerified = true,
                             LogoUrl = "https://img.vietnamworks.com/pictureprofile/vnw/logo_vingroup.png",
                             ShortDescription = "Tập đoàn kinh tế tư nhân đa ngành hàng đầu Việt Nam.",
@@ -178,6 +209,7 @@ namespace JobPortal.Infrastructure.Migrations
                             CompanySize = "1,000 - 5,000 nhân viên",
                             CoverUrl = "https://images.unsplash.com/photo-1557683316-973673baf926?w=1200&auto=format&fit=crop&q=80",
                             Description = "Shopee là nền tảng thương mại điện tử hàng đầu tại Đông Nam Á và Đài Loan. Ra mắt năm 2015, Shopee mang đến trải nghiệm mua sắm trực tuyến dễ dàng, an toàn và nhanh chóng.",
+                            IsLocked = false,
                             IsVerified = true,
                             LogoUrl = "https://logodownload.org/wp-content/uploads/2020/09/shopee-logo-1.png",
                             ShortDescription = "Nền tảng thương mại điện tử hàng đầu tại Đông Nam Á.",
@@ -192,11 +224,72 @@ namespace JobPortal.Infrastructure.Migrations
                             CompanySize = "1,000 - 2,000 nhân viên",
                             CoverUrl = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80",
                             Description = "EY là tổ chức hàng đầu thế giới về dịch vụ kiểm toán, thuế, giao dịch tài chính và tư vấn, xây dựng niềm tin vào các thị trường vốn và nền kinh tế toàn cầu.",
+                            IsLocked = false,
                             IsVerified = true,
                             LogoUrl = "https://logodownload.org/wp-content/uploads/2021/03/ey-ernst-young-logo-0.png",
                             ShortDescription = "Một trong bốn hãng kiểm toán lớn nhất thế giới (Big Four).",
                             UserId = new Guid("22222222-2222-2222-2222-222222222225"),
                             Website = "https://www.ey.com/vi_vn"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444448"),
+                            Address = "119 Trần Hưng Đạo, Quận Hoàn Kiếm, Hà Nội",
+                            CompanyName = "Techcombank",
+                            CompanySize = "5,000 - 10,000 nhân viên",
+                            CoverUrl = "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1200&auto=format&fit=crop&q=80",
+                            Description = "Techcombank là một trong những ngân hàng cổ phần lớn nhất Việt Nam và là một trong những ngân hàng hàng đầu ở Châu Á, dẫn đầu về cung cấp các giải pháp tài chính số hóa.",
+                            IsLocked = false,
+                            IsVerified = true,
+                            LogoUrl = "https://upload.wikimedia.org/wikipedia/commons/e/e8/Techcombank_logo.svg",
+                            ShortDescription = "Ngân hàng Thương mại Cổ phần Kỹ thương Việt Nam.",
+                            UserId = new Guid("22222222-2222-2222-2222-222222222226"),
+                            Website = "https://techcombank.com"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444449"),
+                            Address = "10 Tân Trào, Tân Phú, Quận 7, TP. Hồ Chí Minh",
+                            CompanyName = "Vinamilk",
+                            CompanySize = "5,000 - 10,000 nhân viên",
+                            CoverUrl = "https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?w=1200&auto=format&fit=crop&q=80",
+                            Description = "Vinamilk là doanh nghiệp sản xuất sữa hàng đầu Việt Nam. Nằm trong top 40 công ty sữa lớn nhất thế giới về doanh thu, thương hiệu Vinamilk được người tiêu dùng tin tưởng lựa chọn.",
+                            IsLocked = false,
+                            IsVerified = true,
+                            LogoUrl = "https://upload.wikimedia.org/wikipedia/commons/2/29/Vinamilk_logo.svg",
+                            ShortDescription = "Công ty Cổ phần Sữa Việt Nam - Dinh dưỡng vươn cao Việt Nam.",
+                            UserId = new Guid("22222222-2222-2222-2222-222222222227"),
+                            Website = "https://vinamilk.com.vn"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444450"),
+                            Address = "Tòa nhà Mapletree Business Centre, 1060 Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh",
+                            CompanyName = "Grab Vietnam",
+                            CompanySize = "1,000 - 5,000 nhân viên",
+                            CoverUrl = "https://images.unsplash.com/photo-1494959764136-6be9eb3c261e?w=1200&auto=format&fit=crop&q=80",
+                            Description = "Grab là siêu ứng dụng hàng đầu Đông Nam Á cung cấp các dịch vụ thiết yếu hàng ngày bao gồm giao nhận, vận chuyển, giao đồ ăn và các dịch vụ tài chính số.",
+                            IsLocked = false,
+                            IsVerified = true,
+                            LogoUrl = "https://freelogopng.com/images/all_img/1655829871grab-logo-png.png",
+                            ShortDescription = "Siêu ứng dụng hàng đầu Đông Nam Á về giao nhận và di chuyển.",
+                            UserId = new Guid("22222222-2222-2222-2222-222222222228"),
+                            Website = "https://grab.com/vn"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444451"),
+                            Address = "Z06 Đường số 13, Phường Tân Thuận Đông, Quận 7, TP. Hồ Chí Minh",
+                            CompanyName = "VNG Corporation",
+                            CompanySize = "2,000 - 5,000 nhân viên",
+                            CoverUrl = "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&auto=format&fit=crop&q=80",
+                            Description = "Kiến tạo công nghệ và Phát triển con người. VNG là công ty Internet hàng đầu Việt Nam sở hữu Zalo, Zing MP3 và phát triển mảng game, dịch vụ điện toán đám mây toàn cầu.",
+                            IsLocked = false,
+                            IsVerified = true,
+                            LogoUrl = "https://upload.wikimedia.org/wikipedia/commons/2/22/VNG_logo.svg",
+                            ShortDescription = "Công ty công nghệ kỳ lân đầu tiên của Việt Nam.",
+                            UserId = new Guid("22222222-2222-2222-2222-222222222229"),
+                            Website = "https://vng.com.vn"
                         });
                 });
 
@@ -405,6 +498,86 @@ namespace JobPortal.Infrastructure.Migrations
                             Status = 1,
                             Title = "Chuyên Viên Tuyển Dụng (Recruitment Executive)",
                             WorkType = 3
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-6666-6666-6666-aaaaaaaaaaaa"),
+                            Benefits = "Tháng lương 13-15 + thưởng doanh số không giới hạn. Lộ trình thăng tiến rõ ràng trong môi trường chuyên nghiệp.",
+                            CategoryId = 8,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444448"),
+                            CreatedAt = new DateTime(2026, 5, 19, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Quản lý danh mục khách hàng doanh nghiệp, thẩm định tín dụng và phát triển quan hệ đối tác kinh doanh.",
+                            ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = true,
+                            IsNegotiable = false,
+                            JobLevel = 2,
+                            Quantity = 5,
+                            Requirements = "Tốt nghiệp chuyên ngành Tài chính, Ngân hàng, Kinh tế. Kỹ năng phân tích báo cáo tài chính và giao tiếp xuất sắc.",
+                            SalaryMax = 35000000m,
+                            SalaryMin = 18000000m,
+                            Status = 1,
+                            Title = "Chuyên Viên Quan Hệ Khách Hàng Doanh Nghiệp (RM)",
+                            WorkType = 0
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-7777-7777-7777-aaaaaaaaaaaa"),
+                            Benefits = "Môi trường làm việc thuộc top 1 nơi làm việc tốt nhất Việt Nam. Trợ cấp sữa, cơm trưa và BHXH đóng full lương.",
+                            CategoryId = 10,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444449"),
+                            CreatedAt = new DateTime(2026, 5, 18, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Giám sát chuỗi cung ứng sữa nguyên liệu và thành phẩm, tối ưu chi phí vận tải và quản trị kho vận.",
+                            ExpirationDate = new DateTime(2026, 7, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = false,
+                            IsNegotiable = false,
+                            JobLevel = 2,
+                            Quantity = 2,
+                            Requirements = "Có kinh nghiệm 2 năm làm việc trong mảng Logistics hoặc SCM. Thành thạo tiếng Anh và Excel nâng cao.",
+                            SalaryMax = 25000000m,
+                            SalaryMin = 15000000m,
+                            Status = 1,
+                            Title = "Nhân Viên Quản Lý Chuỗi Cung Ứng (Logistics Specialist)",
+                            WorkType = 0
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-8888-8888-8888-aaaaaaaaaaaa"),
+                            Benefits = "Môi trường làm việc thuộc top 1 nơi làm việc tốt nhất Việt Nam. Trợ cấp sữa, cơm trưa và BHXH đóng full lương.",
+                            CategoryId = 7,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444450"),
+                            CreatedAt = new DateTime(2026, 5, 18, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Giải quyết các khiếu nại, phản hồi của người",
+                            ExpirationDate = new DateTime(2026, 7, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = false,
+                            IsNegotiable = false,
+                            JobLevel = 2,
+                            Quantity = 3,
+                            Requirements = "Có kinh nghiệm 2 năm làm việc trong mảng Logistics hoặc SCM. Thành thạo tiếng Anh và Excel nâng cao.",
+                            SalaryMax = 16000000m,
+                            SalaryMin = 10000000m,
+                            Status = 1,
+                            Title = "Customer Experience Specialist (Chăm sóc Khách hàng)",
+                            WorkType = 0
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-9999-9999-9999-aaaaaaaaaaaa"),
+                            Benefits = "Được làm việc trong môi trường công nghệ hàng đầu Việt Nam. Thỏa sức sáng tạo với các dự án quy mô lớn. Hưởng lương tháng 13 và các phúc lợi hấp dẫn khác.",
+                            CategoryId = 4,
+                            CompanyId = new Guid("44444444-4444-4444-4444-444444444451"),
+                            CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Thiết kế giao diện cho các sản phẩm game và ứng dụng di động của VNG. Tham gia vào toàn bộ quy trình từ wireframe, mockup đến prototyping.",
+                            ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = false,
+                            IsNegotiable = false,
+                            JobLevel = 2,
+                            Quantity = 1,
+                            Requirements = "Kinh nghiệm 1-2 năm ở vị trí tương đương. Thành thạo Figma, Sketch, Adobe XD. Có portfolio thể hiện rõ phong cách thiết kế.",
+                            SalaryMax = 20000000m,
+                            SalaryMin = 12000000m,
+                            Status = 1,
+                            Title = "UI/UX Designer (Làm việc tại Quận 7)",
+                            WorkType = 0
                         });
                 });
 
@@ -731,6 +904,42 @@ namespace JobPortal.Infrastructure.Migrations
                             PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
                             Role = 3,
                             Status = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222226"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "hr@techcombank.com.vn",
+                            PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
+                            Role = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222227"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "recruitment@vinamilk.com.vn",
+                            PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
+                            Role = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222228"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "careers@grab.com",
+                            PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
+                            Role = 3,
+                            Status = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222229"),
+                            CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "jobs@vng.com.vn",
+                            PasswordHash = "$2a$11$wK7A6fXN93vL7uX7m1Sze.mO6Pj12Wp8N3Zz9gRzFqZz5xM7m.Tqm",
+                            Role = 3,
+                            Status = 1
                         });
                 });
 
@@ -792,6 +1001,26 @@ namespace JobPortal.Infrastructure.Migrations
                         new
                         {
                             JobPostsId = new Guid("aaaaaaaa-5555-5555-5555-aaaaaaaaaaaa"),
+                            LocationsId = 1
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-6666-6666-6666-aaaaaaaaaaaa"),
+                            LocationsId = 2
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-7777-7777-7777-aaaaaaaaaaaa"),
+                            LocationsId = 1
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-8888-8888-8888-aaaaaaaaaaaa"),
+                            LocationsId = 1
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-9999-9999-9999-aaaaaaaaaaaa"),
                             LocationsId = 1
                         });
                 });
@@ -894,6 +1123,46 @@ namespace JobPortal.Infrastructure.Migrations
                         new
                         {
                             JobPostsId = new Guid("aaaaaaaa-5555-5555-5555-aaaaaaaaaaaa"),
+                            SkillsId = 12
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-6666-6666-6666-aaaaaaaaaaaa"),
+                            SkillsId = 10
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-6666-6666-6666-aaaaaaaaaaaa"),
+                            SkillsId = 12
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-7777-7777-7777-aaaaaaaaaaaa"),
+                            SkillsId = 14
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-7777-7777-7777-aaaaaaaaaaaa"),
+                            SkillsId = 13
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-8888-8888-8888-aaaaaaaaaaaa"),
+                            SkillsId = 12
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-8888-8888-8888-aaaaaaaaaaaa"),
+                            SkillsId = 13
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-9999-9999-9999-aaaaaaaaaaaa"),
+                            SkillsId = 2
+                        },
+                        new
+                        {
+                            JobPostsId = new Guid("aaaaaaaa-9999-9999-9999-aaaaaaaaaaaa"),
                             SkillsId = 12
                         });
                 });

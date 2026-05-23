@@ -233,7 +233,31 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
     *   Bổ sung dải chỉ thị màu ở cạnh trái của các thẻ tin đăng tuyển dụng (Posted Jobs Card) tương ứng với các trạng thái duyệt ( Published - Lục, Pending - Vàng, Rejected - Đỏ).
     *   Làm đẹp dropdown lựa chọn trạng thái ứng viên (Applications Tracker) dạng badge màu nhẹ tương phản dễ nhìn.
 *   **Đồng bộ hóa 100% Icons Lucide trên Toàn hệ thống:**
-    *   Quét sạch và loại bỏ hoàn toàn các emoji (`📋`, `📁`, `🔥`, `🎉`, `📄`, `⚠`, `💼`, `📍`, `⚡`) và các biểu tượng SVG tự vẽ còn sót lại tại các trang Admin, Profile, Job Detail, Post Job.
-    *   Thay thế bằng các biểu tượng Lucide đồng nhất, sắc nét như `Briefcase`, `Layers`, `Flame`, `CheckCircle2`, `MapPin`, `Sparkles`, `Trash2`, `Edit2`, `Plus`, `Search`, `Check`, `X`, `AlertTriangle`.
+    *   Quét sạch và loại bỏ hoàn toàn các emoji và các biểu tượng SVG tự vẽ còn sót lại tại các trang Admin, Profile, Job Detail, Post Job.
+    *   Thay thế bằng các biểu tượng Lucide đồng nhất.
 *   **Kiểm thử Biên dịch:**
-    *   Chạy biên dịch thành công `npm run build` không phát sinh bất kỳ lỗi cú pháp hay thiếu import nào.
+    *   Chạy biên dịch thành công `npm run build` không phát sinh bất kỳ lỗi cú pháp hay thiếu import nào.
+
+### 📅 23/05/2026 - Giai đoạn 32: Bộ Lọc Lọc Lương Tối Thiểu, Logo Fallback, Đồng bộ Bookmark & Đo Độ Tương Thích Kỹ Năng (Matching Score)
+*   **Logo Fallback:** Khắc phục lỗi logo doanh nghiệp bằng SVG Wikipedia sạch và thiết lập state `logoError` tự động hiển thị chữ cái đầu của doanh nghiệp trên nền màu Forest Green khi ảnh bị lỗi.
+*   **Sao Bookmark & Lọc Lương:** Tích hợp nút Bookmark ngôi sao đồng bộ với `localStorage` qua custom events. Thêm bộ lọc mức lương tối thiểu (Minimum Salary) kết nối API Backend.
+*   **Đo Độ Tương Thích Kỹ Năng:** Triển khai thanh đo và tỷ lệ tương thích kỹ năng (%) so khớp giữa hồ sơ ứng viên và tin đăng tuyển dụng.
+
+### 📅 23/05/2026 - Giai đoạn 33: Thay Đổi Icon Trái Tim, Trường Avatar Ứng Viên & Tự Khởi Tạo Hồ Sơ Seeker
+*   **Tự động tạo Seeker Profile:** Tránh lỗi upload CV/Avatar khi chưa có profile bằng cách tự động tạo hồ sơ mặc định trống nếu phát hiện ứng viên chưa có bản ghi profile trong DB.
+*   **Avatar Ứng Viên:** Thêm trường `AvatarUrl` ứng viên trong danh sách ứng tuyển dành cho Employer.
+*   **Icon Trái Tim (Heart Icon):** Chuyển đổi toàn bộ biểu tượng lưu từ hình ngôi sao/bookmark sang hình Trái Tim (`Heart` của Lucide-react) với viền hồng đỏ nổi bật.
+*   **Chi tiết Doanh nghiệp:** Cung cấp đầy đủ thuộc tính mô tả ngắn, quy mô nhân sự, trạng thái xác thực và ảnh cover ở phần Sidebar trang chi tiết công việc.
+
+### 📅 23/05/2026 - Giai đoạn 34: Sửa Lỗi Link 'undefined' & Thêm Trạng Thế Việc Làm Quá Hạn
+*   **Sửa lỗi ID bị undefined:** Đưa thêm `JobId = a.JobId` vào đối tượng API `GetApplicationTrackerAsync` và thêm fallback casing `app.jobId || app.JobId` ở frontend để sửa lỗi link dẫn sang `/jobs/undefined` gây crash.
+*   **Trạng thái Quá hạn:** Tự động tính toán ngày hết hạn để hiển thị badge cảnh báo màu hồng đỏ **"Tin tuyển dụng hết hạn"** kèm ghi nhận trạng thái lúc đóng của đơn ứng tuyển.
+
+### 📅 23/05/2026 - Giai đoạn 35: Hiển Thị Định Dạng Mô Tả Chi Tiết Doanh Nghiệp Trên Trang Công Ty
+*   **Định dạng HTML chi tiết:** Tích hợp helper `formatTextToHtml` trên [CompanyPage.jsx](file:///d:/dotnet/jobportal/src/frontend/job-portal-web/src/pages/CompanyPage.jsx) để hiển thị chi tiết giới thiệu doanh nghiệp phân theo nhiều đoạn `<p>` và danh sách `<ul>`/`<li>` thay vì hiển thị thô dạng một dòng chữ dính liền.
+
+### 📅 23/05/2026 - Giai đoạn 36: Thay Đổi Thương Hiệu Thành "ViệcLàmViệt" & Thiết Kế Logo & Tab Icon Mới
+*   **Thay đổi thương hiệu:** Chuyển đổi tên thương hiệu toàn hệ thống từ tiếng Anh `JobPortal` sang tên thuần Việt **ViệcLàmViệt** (ViệcLàm.Việt) đồng bộ từ tiêu đề trang `index.html`, header, footer đến các nhãn trang chủ.
+*   **Thiết kế Logo mới:** Overwrite logo [favicon.svg](file:///d:/dotnet/jobportal/src/frontend/job-portal-web/public/favicon.svg) với thiết kế vòng bo tròn gradient xanh lục cao cấp, chứa biểu tượng cách điệu chữ **V** (ViệcLàmViệt) kết hợp quai xách Vali (Briefcase) tượng trưng cho việc làm.
+*   **Đồng bộ Tab & Navbar:** Cập nhật file `index.html` để nạp logo favicon mới lên trình duyệt tab. Thêm thẻ ảnh logo favicon đính kèm chữ ViệcLàmViệt trên thanh điều hướng Navbar và Footer.
+

@@ -207,7 +207,17 @@ public class JobService : IJobService
             JobLevel = job.JobLevel.ToString(),
             WorkType = job.WorkType.ToString(),
             Category = new { job.Category.Id, job.Category.Name },
-            Company = new { job.Company.Id, job.Company.CompanyName, job.Company.LogoUrl, job.Company.Website, job.Company.Address },
+            Company = new { 
+                job.Company.Id, 
+                job.Company.CompanyName, 
+                job.Company.LogoUrl, 
+                job.Company.Website, 
+                job.Company.Address,
+                job.Company.ShortDescription,
+                job.Company.CompanySize,
+                job.Company.IsVerified,
+                job.Company.CoverUrl
+            },
             Skills = job.Skills.Select(s => new { s.Id, s.Name }),
             Locations = job.Locations.Select(l => new { l.Id, l.Name })
         };
@@ -235,6 +245,7 @@ public class JobService : IJobService
                 j.IsNegotiable,
                 j.CreatedAt,
                 j.ExpirationDate,
+                j.Description, // Bao gồm mô tả (có thể chứa lý do từ chối ở đầu)
                 Status = j.Status.ToString(),
                 JobLevel = j.JobLevel.ToString(),
                 WorkType = j.WorkType.ToString(),

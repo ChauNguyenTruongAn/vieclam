@@ -12,7 +12,14 @@ import {
   AlertTriangle, 
   CheckCircle2, 
   Building2, 
-  Calendar 
+  Calendar,
+  Lock,
+  Unlock,
+  ShieldCheck,
+  Globe,
+  LayoutDashboard,
+  Activity,
+  BarChart2
 } from "lucide-react";
 import { adminApi } from "../services/adminApi";
 import { masterDataApi } from "../services/masterDataApi";
@@ -21,8 +28,10 @@ import { useToast } from "../contexts/ToastContext";
 const AdminDashboard = () => {
   const { showToast } = useToast();
   
-  // Tabs management: "jobs" | "categories" | "featured"
-  const [activeTab, setActiveTab] = useState("jobs");
+  // Tabs management: "dashboard" | "jobs" | "categories" | "featured" | "companies"
+  const [activeTab, setActiveTab] = useState("dashboard");
+  const [dashboardStats, setDashboardStats] = useState(null);
+  const [loadingStats, setLoadingStats] = useState(false);
 
   // 1. States for Jobs Approval
   const [pendingJobs, setPendingJobs] = useState([]);
@@ -49,6 +58,12 @@ const AdminDashboard = () => {
   const [loadingAllJobs, setLoadingAllJobs] = useState(false);
   const [jobSearchKeyword, setJobSearchKeyword] = useState("");
   const [togglingHotId, setTogglingHotId] = useState(null);
+
+  // 4. States for Company Management Tab
+  const [companies, setCompanies] = useState([]);
+  const [loadingCompanies, setLoadingCompanies] = useState(false);
+  const [companySearch, setCompanySearch] = useState("");
+  const [togglingCompanyId, setTogglingCompanyId] = useState(null);
 
   // Load Pending Jobs
   const loadPendingJobs = async () => {
@@ -89,7 +104,35 @@ const AdminDashboard = () => {
     }
   };
 
+  // Load Companies
+  const loadCompanies = async () => {
+    setLoadingCompanies(true);
+    try {
+      const data = await adminApi.getCompanies();
+      setCompanies(data || []);
+    } catch (error) {
+      console.error("Lỗi khi tải danh sách công ty:", error);
+    } finally {
+      setLoadingCompanies(false);
+    }
+  };
+
+  // Load Dashboard Stats
+  const loadDashboardStats = async () => {
+    setLoadingStats(true);
+    try {
+      const data = await adminApi.getDashboardStats();
+      setDashboardStats(data);
+    } catch (error) {
+      console.error("Lỗi khi tải thống kê hệ thống:", error);
+      showToast("Không thể tải thông tin giám sát hệ thống.", "error");
+    } finally {
+      setLoadingStats(false);
+    }
+  };
+
   useEffect(() => {
+    loadDashboardStats();
     loadPendingJobs();
   }, []);
 
@@ -243,6 +286,34 @@ const AdminDashboard = () => {
     }
   };
 
+  // Toggle Company Lock
+  const handleToggleLock = async (companyId) => {
+    setTogglingCompanyId(companyId);
+    try {
+      const res = await adminApi.toggleLockCompany(companyId);
+      setCompanies(prev => prev.map(c => c.id === companyId ? { ...c, isLocked: res.isLocked } : c));
+      showToast(res.message, "success");
+    } catch (error) {
+      showToast("Thao tác thất bại, vui lòng thử lại!", "error");
+    } finally {
+      setTogglingCompanyId(null);
+    }
+  };
+
+  // Toggle Company Verify
+  const handleToggleVerify = async (companyId) => {
+    setTogglingCompanyId(companyId);
+    try {
+      const res = await adminApi.toggleVerifyCompany(companyId);
+      setCompanies(prev => prev.map(c => c.id === companyId ? { ...c, isVerified: res.isVerified } : c));
+      showToast(res.message, "success");
+    } catch (error) {
+      showToast("Thao tác thất bại, vui lòng thử lại!", "error");
+    } finally {
+      setTogglingCompanyId(null);
+    }
+  };
+
   // Filtered jobs in front-end for Search
   const filteredAllJobs = allJobs.filter((job) => {
     const keyword = jobSearchKeyword.toLowerCase();
@@ -251,6 +322,11 @@ const AdminDashboard = () => {
       (job.companyName && job.companyName.toLowerCase().includes(keyword)) ||
       (job.categoryName && job.categoryName.toLowerCase().includes(keyword))
     );
+  });
+
+  const filteredCompanies = companies.filter(c => {
+    const kw = companySearch.toLowerCase();
+    return c.companyName?.toLowerCase().includes(kw) || c.address?.toLowerCase().includes(kw) || c.email?.toLowerCase().includes(kw);
   });
 
   return (
@@ -270,7 +346,23 @@ const AdminDashboard = () => {
       {/* Tabs thanh lịch bổ sung Tab 3 cấu hình nổi bật */}
       <div className="flex border-b border-slate-200 gap-1 bg-slate-50/50 p-1 rounded-2xl w-fit flex-wrap">
         <button
-          onClick={() => setActiveTab("jobs")}
+          onClick={() => {
+            setActiveTab("dashboard");
+            loadDashboardStats();
+          }}
+          className={`px-5 py-2.5 rounded-xl font-bold text-xs cursor-pointer transition-all flex items-center gap-2 ${
+            activeTab === "dashboard"
+              ? "bg-white text-primary-600 shadow-sm border border-slate-100"
+              : "text-slate-500 hover:text-slate-700 hover:bg-white/40"
+          }`}
+        >
+          <LayoutDashboard className="w-4 h-4" /> Giám sát hệ thống
+        </button>
+        <button
+          onClick={() => {
+            setActiveTab("jobs");
+            loadPendingJobs();
+          }}
           className={`px-5 py-2.5 rounded-xl font-bold text-xs cursor-pointer transition-all flex items-center gap-2 ${
             activeTab === "jobs"
               ? "bg-white text-amber-600 shadow-sm border border-slate-100"
@@ -305,7 +397,199 @@ const AdminDashboard = () => {
         >
           <Flame className="w-4 h-4 animate-pulse" /> Cấu hình Tin nổi bật ({allJobs.length})
         </button>
+        <button
+          onClick={() => {
+            setActiveTab("companies");
+            loadCompanies();
+          }}
+          className={`px-5 py-2.5 rounded-xl font-bold text-xs cursor-pointer transition-all flex items-center gap-2 ${
+            activeTab === "companies"
+              ? "bg-white text-blue-650 shadow-sm border border-slate-100"
+              : "text-slate-500 hover:text-slate-700 hover:bg-white/40"
+          }`}
+        >
+          <Building2 className="w-4 h-4" /> Quản lý Công ty ({companies.length})
+        </button>
       </div>
+
+      {/* TAB 0: GIÁM SÁT HỆ THỐNG (DASHBOARD) */}
+      {activeTab === "dashboard" && (
+        <div className="space-y-8 animate-fade-in">
+          {loadingStats ? (
+            <div className="flex flex-col items-center justify-center py-20 gap-3">
+              <div className="w-10 h-10 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
+              <p className="text-slate-500 text-sm font-medium">Đang thu thập dữ liệu giám sát hệ thống...</p>
+            </div>
+          ) : !dashboardStats ? (
+            <div className="text-center py-10 bg-white rounded-2xl border border-slate-100 p-8 shadow-sm">
+              <p className="text-slate-500 font-semibold text-sm">Không có dữ liệu giám sát.</p>
+            </div>
+          ) : (
+            <>
+              {/* Stat Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                {/* Card 1: Tuyển dụng */}
+                <div className="bg-white border border-slate-100 hover:border-violet-100 rounded-3xl p-6 shadow-[0_4px_25px_rgba(0,0,0,0.01)] transition-all duration-300">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="w-12 h-12 bg-violet-50 text-violet-600 rounded-2xl flex items-center justify-center">
+                      <Briefcase className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs bg-slate-50 text-slate-400 font-bold px-2 py-1 rounded-lg">Tin tuyển dụng</span>
+                  </div>
+                  <h4 className="text-3xl font-black text-slate-800">{dashboardStats.jobs.total}</h4>
+                  <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold">
+                    <div>
+                      <p className="text-emerald-600">{dashboardStats.jobs.published}</p>
+                      <p className="text-slate-400">Đã đăng</p>
+                    </div>
+                    <div>
+                      <p className="text-amber-500">{dashboardStats.jobs.pending}</p>
+                      <p className="text-slate-400">Chờ duyệt</p>
+                    </div>
+                    <div>
+                      <p className="text-rose-505">{dashboardStats.jobs.rejected}</p>
+                      <p className="text-slate-400">Bị từ chối</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Card 2: Doanh nghiệp */}
+                <div className="bg-white border border-slate-100 hover:border-blue-100 rounded-3xl p-6 shadow-[0_4px_25px_rgba(0,0,0,0.01)] transition-all duration-300">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center">
+                      <Building2 className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs bg-slate-50 text-slate-400 font-bold px-2 py-1 rounded-lg">Doanh nghiệp</span>
+                  </div>
+                  <h4 className="text-3xl font-black text-slate-800">{dashboardStats.companies.total}</h4>
+                  <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold">
+                    <div>
+                      <p className="text-indigo-600">{dashboardStats.companies.verified}</p>
+                      <p className="text-slate-400">Đã xác thực</p>
+                    </div>
+                    <div>
+                      <p className="text-rose-600">{dashboardStats.companies.locked}</p>
+                      <p className="text-slate-400">Đang khóa</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Card 3: Ứng viên */}
+                <div className="bg-white border border-slate-100 hover:border-emerald-100 rounded-3xl p-6 shadow-[0_4px_25px_rgba(0,0,0,0.01)] transition-all duration-300">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center">
+                      <ShieldCheck className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs bg-slate-50 text-slate-400 font-bold px-2 py-1 rounded-lg">Ứng viên</span>
+                  </div>
+                  <h4 className="text-3xl font-black text-slate-800">{dashboardStats.candidates.total}</h4>
+                  <div className="flex gap-4 mt-4 pt-4 border-t border-slate-50 text-[10px] font-bold">
+                    <div>
+                      <p className="text-emerald-600">{dashboardStats.candidates.resumes}</p>
+                      <p className="text-slate-400">Hồ sơ CV tải lên</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Card 4: Đơn ứng tuyển */}
+                <div className="bg-white border border-slate-100 hover:border-rose-100 rounded-3xl p-6 shadow-[0_4px_25px_rgba(0,0,0,0.01)] transition-all duration-300">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="w-12 h-12 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center">
+                      <Activity className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs bg-slate-50 text-slate-400 font-bold px-2 py-1 rounded-lg">Đơn ứng tuyển</span>
+                  </div>
+                  <h4 className="text-3xl font-black text-slate-800">{dashboardStats.applications.total}</h4>
+                  <div className="grid grid-cols-4 gap-1 mt-4 pt-4 border-t border-slate-50 text-[9px] font-bold leading-tight">
+                    <div>
+                      <p className="text-indigo-650">{dashboardStats.applications.new}</p>
+                      <p className="text-slate-400">Mới nộp</p>
+                    </div>
+                    <div>
+                      <p className="text-amber-500">{dashboardStats.applications.interviewing}</p>
+                      <p className="text-slate-400">Phỏng vấn</p>
+                    </div>
+                    <div>
+                      <p className="text-emerald-600">{dashboardStats.applications.accepted}</p>
+                      <p className="text-slate-400">Nhận việc</p>
+                    </div>
+                    <div>
+                      <p className="text-rose-505">{dashboardStats.applications.rejected}</p>
+                      <p className="text-slate-400">Từ từ chối</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Data Visualization charts / tables */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left: Category stats bar chart */}
+                <div className="bg-white border border-slate-100 rounded-3xl p-6 shadow-[0_4px_25px_rgba(0,0,0,0.01)] lg:col-span-2">
+                  <h3 className="font-bold text-slate-800 text-sm mb-6 flex items-center gap-2">
+                    <BarChart2 className="w-4 h-4 text-primary-505" />
+                    Phân bố việc làm theo Ngành nghề tuyển dụng
+                  </h3>
+                  <div className="space-y-4">
+                    {dashboardStats.categoryStats.length === 0 ? (
+                      <p className="text-slate-400 text-xs py-8 text-center">Chưa có số liệu phân loại ngành nghề.</p>
+                    ) : (
+                      dashboardStats.categoryStats.map((c, i) => {
+                        const maxCount = Math.max(...dashboardStats.categoryStats.map(x => x.count), 1);
+                        const percentage = (c.count / maxCount) * 100;
+                        return (
+                          <div key={i} className="space-y-1.5">
+                            <div className="flex justify-between text-xs font-semibold">
+                              <span className="text-slate-700">{c.categoryName}</span>
+                              <span className="text-primary-600">{c.count} công việc</span>
+                            </div>
+                            <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                              <div
+                                className="bg-primary-600 h-full rounded-full transition-all duration-500 animate-slide-right"
+                                style={{ width: `${percentage}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+
+                {/* Right: Recent Jobs feed */}
+                <div className="bg-white border border-slate-100 rounded-3xl p-6 shadow-[0_4px_25px_rgba(0,0,0,0.01)]">
+                  <h3 className="font-bold text-slate-800 text-sm mb-6 flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-emerald-500" />
+                    Hoạt động hệ thống: Việc làm vừa đăng
+                  </h3>
+                  <div className="space-y-4">
+                    {dashboardStats.recentJobs.length === 0 ? (
+                      <p className="text-slate-400 text-xs py-8 text-center">Chưa có tin tuyển dụng nào đăng gần đây.</p>
+                    ) : (
+                      dashboardStats.recentJobs.map((j, i) => (
+                        <div key={i} className="flex items-start gap-3 border-b border-slate-50 pb-3 last:border-0 last:pb-0">
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-xs font-bold ${
+                            j.status === "Published" ? "bg-emerald-50 text-emerald-600" :
+                            j.status === "Pending" ? "bg-amber-50 text-amber-600" : "bg-rose-50 text-rose-600"
+                          }`}>
+                            {j.status === "Published" ? "P" : j.status === "Pending" ? "W" : "R"}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="font-bold text-slate-800 text-xs truncate leading-snug">{j.title}</h4>
+                            <p className="text-[10px] text-slate-505 truncate mt-0.5">{j.companyName}</p>
+                          </div>
+                          <span className="text-[9px] text-slate-400 whitespace-nowrap">
+                            {new Date(j.createdAt).toLocaleDateString("vi-VN")}
+                          </span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       {/* TAB 1: DUYỆT BÀI ĐĂNG */}
       {activeTab === "jobs" && (
@@ -602,6 +886,126 @@ const AdminDashboard = () => {
                             } ${togglingHotId === job.id ? "opacity-50" : ""}`}
                           >
                             <span className="bg-white w-4 h-4 rounded-full shadow-md transition-all duration-300"></span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 4: QUẢN LÝ CÔNG TY */}
+      {activeTab === "companies" && (
+        <div className="bg-white border border-slate-100 p-6 rounded-2xl shadow-sm space-y-6 animate-fade-in">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <h2 className="text-base font-bold text-slate-900 border-l-4 border-blue-600 pl-3">
+                Quản lý Doanh nghiệp trên hệ thống
+              </h2>
+              <p className="text-xs text-slate-400 mt-1 font-semibold">
+                Xem, xác thực và khóa các tài khoản công ty tuyển dụng.
+              </p>
+            </div>
+            <div className="w-full md:w-80 relative">
+              <input
+                type="text"
+                value={companySearch}
+                onChange={(e) => setCompanySearch(e.target.value)}
+                placeholder="Tìm công ty theo tên, địa chỉ..."
+                className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+              />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+            </div>
+          </div>
+
+          {loadingCompanies ? (
+            <div className="flex flex-col items-center justify-center py-16 gap-3">
+              <div className="w-8 h-8 border-3 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+              <p className="text-slate-400 text-xs">Đang tải danh sách công ty...</p>
+            </div>
+          ) : filteredCompanies.length === 0 ? (
+            <div className="text-center py-10 text-slate-400 text-xs font-semibold">
+              Không tìm thấy công ty phù hợp.
+            </div>
+          ) : (
+            <div className="border border-slate-100 rounded-2xl overflow-hidden shadow-xs">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-50/50 text-[10px] font-black text-slate-400 uppercase border-b border-slate-100">
+                    <th className="py-3.5 px-4">Công ty</th>
+                    <th className="py-3.5 px-4 w-40">Email tài khoản</th>
+                    <th className="py-3.5 px-4 w-24 text-center">Tin đăng</th>
+                    <th className="py-3.5 px-4 w-28 text-center">Xác thực</th>
+                    <th className="py-3.5 px-4 w-24 text-center">Trạng thái</th>
+                    <th className="py-3.5 px-4 w-32 text-center">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-xs text-slate-700 font-semibold">
+                  {filteredCompanies.map((company) => (
+                    <tr key={company.id} className={`hover:bg-slate-50/30 transition-colors ${company.isLocked ? 'opacity-60 bg-red-50/20' : ''}`}>
+                      <td className="py-3.5 px-4">
+                        <div className="font-bold text-slate-900 text-sm">{company.companyName}</div>
+                        {company.address && (
+                          <div className="text-slate-400 text-[10px] mt-0.5">{company.address}</div>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4 text-slate-500">{company.email || "—"}</td>
+                      <td className="py-3.5 px-4 text-center">
+                        <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-lg text-[10px] font-bold">
+                          {company.jobCount} tin
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-center">
+                        {company.isVerified ? (
+                          <span className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-blue-100">
+                            <ShieldCheck className="w-3 h-3" /> Đã xác thực
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 bg-slate-50 text-slate-500 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-slate-200">
+                            Chưa xác thực
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4 text-center">
+                        {company.isLocked ? (
+                          <span className="inline-flex items-center gap-1 bg-rose-50 text-rose-600 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-rose-100">
+                            <Lock className="w-3 h-3" /> Đã khóa
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-emerald-100">
+                            Hoạt động
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4 text-center">
+                        <div className="flex items-center justify-center gap-2">
+                          <button
+                            onClick={() => handleToggleVerify(company.id)}
+                            disabled={togglingCompanyId === company.id}
+                            title={company.isVerified ? "Hủy xác thực" : "Xác thực công ty"}
+                            className={`p-1.5 rounded-lg transition-all cursor-pointer disabled:opacity-50 ${
+                              company.isVerified
+                                ? "bg-blue-50 text-blue-600 hover:bg-blue-100"
+                                : "bg-slate-100 text-slate-500 hover:bg-blue-50 hover:text-blue-600"
+                            }`}
+                          >
+                            <ShieldCheck className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={() => handleToggleLock(company.id)}
+                            disabled={togglingCompanyId === company.id}
+                            title={company.isLocked ? "Mở khóa công ty" : "Khóa tài khoản công ty"}
+                            className={`p-1.5 rounded-lg transition-all cursor-pointer disabled:opacity-50 ${
+                              company.isLocked
+                                ? "bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
+                                : "bg-rose-50 text-rose-600 hover:bg-rose-100"
+                            }`}
+                          >
+                            {company.isLocked ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
                           </button>
                         </div>
                       </td>

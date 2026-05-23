@@ -39,4 +39,8 @@ export const employerApi = {
 
   // Tạo kỹ năng mới
   createSkill: (data) => axiosClient.post("/employer/skills", data),
+
+  // Xem profile ứng viên (public view dành cho employer)
+  getCandidateProfile: (userId) => axiosClient.get(`/employer/candidate/${userId}`),
 };
+

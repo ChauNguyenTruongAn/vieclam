@@ -86,7 +86,7 @@ const PostJob = () => {
     try {
       const response = await employerApi.createSkill({ name: newSkillName.trim() });
       const newSkill = response; // Trả về { id, name } từ API
-      
+
       // Bổ sung vào kho skills nếu chưa tồn tại
       setSkills((prev) => {
         if (prev.some((s) => s.id === newSkill.id)) return prev;
@@ -175,21 +175,26 @@ const PostJob = () => {
   return (
     <div className="container-custom py-10 max-w-4xl min-h-screen">
       {/* Premium Header Accent Card */}
-      <div className="relative bg-primary-600 text-white rounded-3xl p-8 md:p-10 mb-8 shadow-sm overflow-hidden">
-        <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <span className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">
-              <Briefcase className="w-3.5 h-3.5" /> Tuyển dụng nhân sự
-            </span>
-            <h1 className="text-3xl font-extrabold tracking-tight">
-              Tạo tin tuyển dụng mới
-            </h1>
-            <p className="text-white/80 text-sm mt-2 max-w-xl">
-              Thu hút nhân tài đa ngành bằng cách cung cấp thông tin vị trí công việc rõ ràng, đầy đủ và chuyên nghiệp. Tin đăng sẽ được duyệt bởi quản trị viên trước khi hiển thị.
-            </p>
-          </div>
+      {/* Thay thế khối Header cũ bằng bố cục 2 cột (Title + Tips) */}
+      <div className="flex flex-col lg:flex-row gap-12 mb-10">
+        <div className="flex-1">
+          <h1 className="text-4xl font-black text-slate-900 tracking-tight">Tạo tin tuyển dụng</h1>
+          <p className="text-slate-500 mt-3 font-medium">Bạn đang tạo một cơ hội nghề nghiệp mới. Hãy cung cấp thông tin thật chi tiết để thu hút ứng viên chất lượng nhất.</p>
+        </div>
+
+        {/* Tips Side-card */}
+        <div className="lg:w-80 bg-primary-50 border border-primary-100 p-5 rounded-2xl">
+          <h4 className="text-sm font-bold text-primary-900 flex items-center gap-2 mb-2">
+            <Sparkles className="w-4 h-4 text-primary-500" /> Mẹo đăng tin hiệu quả
+          </h4>
+          <ul className="text-xs text-primary-700/80 space-y-2 list-disc list-inside">
+            <li>Sử dụng tiêu đề rõ ràng, không viết tắt.</li>
+            <li>Mô tả kỹ yêu cầu công việc (JD).</li>
+            <li>Ghi rõ mức lương để tăng tỉ lệ ứng tuyển.</li>
+          </ul>
         </div>
       </div>
+
 
       <div className="bg-white rounded-3xl shadow-xs border border-slate-100/80 p-6 md:p-8">
         <form onSubmit={handleSubmit} className="space-y-8">
@@ -370,11 +375,10 @@ const PostJob = () => {
                     type="button"
                     key={loc.id}
                     onClick={() => handleToggleSelection("locationIds", loc.id)}
-                    className={`px-4 py-2 rounded-2xl border text-xs font-bold transition-all duration-200 cursor-pointer active:scale-95 flex items-center gap-1.5 ${
-                      isSelected
-                        ? "bg-primary-50 border-primary-500 text-primary-700 shadow-sm shadow-primary-500/10"
-                        : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100/80"
-                    }`}
+                    className={`px-4 py-2 rounded-2xl border text-xs font-bold transition-all duration-200 cursor-pointer active:scale-95 flex items-center gap-1.5 ${isSelected
+                      ? "bg-primary-50 border-primary-500 text-primary-700 shadow-sm shadow-primary-500/10"
+                      : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100/80"
+                      }`}
                   >
                     <MapPin className="w-3.5 h-3.5" />
                     <span>{loc.name}</span>
@@ -398,11 +402,10 @@ const PostJob = () => {
                     type="button"
                     key={skill.id}
                     onClick={() => handleToggleSelection("skillIds", skill.id)}
-                    className={`px-4 py-2 rounded-2xl border text-xs font-bold transition-all duration-200 cursor-pointer active:scale-95 flex items-center gap-1.5 ${
-                      isSelected
-                        ? "bg-emerald-50 border-emerald-500 text-emerald-700 shadow-sm shadow-emerald-500/10"
-                        : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100/80"
-                    }`}
+                    className={`px-4 py-2 rounded-2xl border text-xs font-bold transition-all duration-200 cursor-pointer active:scale-95 flex items-center gap-1.5 ${isSelected
+                      ? "bg-emerald-50 border-emerald-500 text-emerald-700 shadow-sm shadow-emerald-500/10"
+                      : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100/80"
+                      }`}
                   >
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>{skill.name}</span>
@@ -411,7 +414,7 @@ const PostJob = () => {
                 );
               })}
             </div>
-            
+
             {/* Tạo kỹ năng mới nhanh */}
             <div className="mt-3 flex gap-2 items-center max-w-sm">
               <input
