@@ -158,7 +158,7 @@ const MainLayout = () => {
                   </button>
                   {/* Badge hiển thị role nằm gọn góc phải dưới của avatar sử dụng icon Lucide */}
                   <span className={`absolute -bottom-0.5 -right-0.5 w-4.5 h-4.5 rounded-full flex items-center justify-center text-white border-2 border-white shadow-sm select-none ${
-                    user.role === "Admin" ? "bg-amber-500" : user.role === "Employer" ? "bg-indigo-650" : "bg-emerald-500"
+                    user.role === "Admin" ? "bg-amber-500" : user.role === "Employer" ? "bg-primary-600" : "bg-emerald-500"
                   }`} title={user.role === "Admin" ? "Quản trị viên" : user.role === "Employer" ? "Nhà tuyển dụng" : "Ứng viên"}>
                     {user.role === "Admin" ? (
                       <Shield className="w-2.5 h-2.5" />
@@ -168,120 +168,120 @@ const MainLayout = () => {
                       <User className="w-2.5 h-2.5" />
                     )}
                   </span>
-                </div>
 
-                {/* Dropdown Menu */}
-                {dropdownOpen && (
-                  <>
-                    {/* Lớp phủ click ra ngoài để đóng */}
-                    <div 
-                      className="fixed inset-0 z-40 bg-transparent" 
-                      onClick={() => setDropdownOpen(false)}
-                    ></div>
+                  {/* Dropdown Menu */}
+                  {dropdownOpen && (
+                    <>
+                      {/* Lớp phủ click ra ngoài để đóng */}
+                      <div 
+                        className="fixed inset-0 z-40 bg-transparent" 
+                        onClick={() => setDropdownOpen(false)}
+                      ></div>
 
-                    {/* Khung nội dung Dropdown */}
-                    <div className="absolute right-0 top-full mt-2.5 w-56 bg-white rounded-2xl shadow-xl border border-slate-100/80 py-3 z-50 animate-scale-up">
-                      {/* Tiêu đề & Thông tin tài khoản */}
-                      <div className="px-4 py-2 border-b border-slate-100/80 mb-2">
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tài khoản</p>
-                        <p className="text-xs font-bold text-slate-805 truncate mt-0.5" title={user.email}>
-                          {user.email}
-                        </p>
-                        
-                        {/* Premium role badges with icons */}
-                        {user.role === "Admin" && (
-                          <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-amber-200 mt-1.5">
-                            <Shield className="w-2.5 h-2.5" />
-                            Quản trị viên
-                          </span>
-                        )}
-                        {user.role === "Employer" && (
-                          <span className="inline-flex items-center gap-1 bg-violet-50 text-violet-700 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-violet-200 mt-1.5">
-                            <Briefcase className="w-2.5 h-2.5 text-primary-600" />
-                            Nhà tuyển dụng
-                          </span>
-                        )}
-                        {user.role === "Seeker" && (
-                          <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-emerald-200 mt-1.5">
-                            <User className="w-2.5 h-2.5 text-emerald-600" />
-                            Ứng viên
-                          </span>
-                        )}
-                      </div>
+                      {/* Khung nội dung Dropdown */}
+                      <div className="absolute right-0 top-full mt-2.5 w-56 bg-white rounded-2xl shadow-xl border border-slate-100/80 py-3 z-50 animate-scale-up">
+                        {/* Tiêu đề & Thông tin tài khoản */}
+                        <div className="px-4 py-2 border-b border-slate-100/80 mb-2">
+                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Xin chào,</p>
+                          <p className="text-xs font-bold text-slate-800 truncate mt-0.5" title={user.email}>
+                            {user.email}
+                          </p>
+                          
+                          {/* Premium role badges with icons */}
+                          {user.role === "Admin" && (
+                            <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-amber-200 mt-1.5">
+                              <Shield className="w-2.5 h-2.5" />
+                              Quản trị viên
+                            </span>
+                          )}
+                          {user.role === "Employer" && (
+                            <span className="inline-flex items-center gap-1 bg-primary-50 text-primary-700 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-primary-200 mt-1.5">
+                              <Briefcase className="w-2.5 h-2.5 text-primary-600" />
+                              Nhà tuyển dụng
+                            </span>
+                          )}
+                          {user.role === "Seeker" && (
+                            <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-emerald-200 mt-1.5">
+                              <User className="w-2.5 h-2.5 text-emerald-600" />
+                              Ứng viên
+                            </span>
+                          )}
+                        </div>
 
-                      {/* Các lựa chọn Menu động theo Role */}
-                      <div className="space-y-0.5">
-                        {user.role === "Seeker" && (
-                          <>
+                        {/* Các lựa chọn Menu động theo Role */}
+                        <div className="space-y-0.5">
+                          {user.role === "Seeker" && (
+                            <>
+                              <Link
+                                to="/profile"
+                                onClick={() => setDropdownOpen(false)}
+                                className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-650 hover:bg-primary-50/50 hover:text-primary-600 transition-colors"
+                              >
+                                <FileText className="w-3.5 h-3.5 text-slate-400" />
+                                Hồ sơ của tôi
+                              </Link>
+                              <Link
+                                to="/my-applications"
+                                onClick={() => setDropdownOpen(false)}
+                                className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-650 hover:bg-primary-50/50 hover:text-primary-600 transition-colors"
+                              >
+                                <Briefcase className="w-3.5 h-3.5 text-slate-400" />
+                                Đơn đã ứng tuyển
+                              </Link>
+                            </>
+                          )}
+
+                          {user.role === "Employer" && (
+                            <>
+                              <Link
+                                to="/employer/dashboard"
+                                onClick={() => setDropdownOpen(false)}
+                                className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-650 hover:bg-primary-50/50 hover:text-primary-600 transition-colors"
+                              >
+                                <LayoutDashboard className="w-3.5 h-3.5 text-slate-400" />
+                                Bảng điều khiển
+                              </Link>
+                              <Link
+                                to="/employer/post-job"
+                                onClick={() => setDropdownOpen(false)}
+                                className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-650 hover:bg-primary-50/50 hover:text-primary-600 transition-colors"
+                              >
+                                <Plus className="w-3.5 h-3.5 text-slate-400" />
+                                Đăng tin tuyển dụng
+                              </Link>
+                            </>
+                          )}
+
+                          {user.role === "Admin" && (
                             <Link
-                              to="/profile"
+                              to="/admin/jobs"
                               onClick={() => setDropdownOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-650 hover:bg-slate-50 hover:text-primary-600 transition-colors"
+                              className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-650 hover:bg-primary-50/50 hover:text-amber-600 transition-colors"
                             >
-                              <FileText className="w-3.5 h-3.5 text-slate-400" />
-                              Hồ sơ của tôi
+                              <Shield className="w-3.5 h-3.5 text-slate-400" />
+                              Hàng đợi duyệt bài
                             </Link>
-                            <Link
-                              to="/my-applications"
-                              onClick={() => setDropdownOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-650 hover:bg-slate-50 hover:text-primary-600 transition-colors"
-                            >
-                              <Briefcase className="w-3.5 h-3.5 text-slate-400" />
-                              Đơn đã ứng tuyển
-                            </Link>
-                          </>
-                        )}
+                          )}
+                        </div>
 
-                        {user.role === "Employer" && (
-                          <>
-                            <Link
-                              to="/employer/dashboard"
-                              onClick={() => setDropdownOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-650 hover:bg-slate-50 hover:text-primary-600 transition-colors"
-                            >
-                              <LayoutDashboard className="w-3.5 h-3.5 text-slate-400" />
-                              Bảng điều khiển
-                            </Link>
-                            <Link
-                              to="/employer/post-job"
-                              onClick={() => setDropdownOpen(false)}
-                              className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-650 hover:bg-slate-50 hover:text-primary-600 transition-colors"
-                            >
-                              <Plus className="w-3.5 h-3.5 text-slate-400" />
-                              Đăng tin tuyển dụng
-                            </Link>
-                          </>
-                        )}
-
-                        {user.role === "Admin" && (
-                          <Link
-                            to="/admin/jobs"
-                            onClick={() => setDropdownOpen(false)}
-                            className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-slate-650 hover:bg-slate-50 hover:text-amber-600 transition-colors"
+                        {/* Ngăn cách đăng xuất */}
+                        <div className="border-t border-slate-100/80 mt-2 pt-2 px-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDropdownOpen(false);
+                              handleLogout();
+                            }}
+                            className="w-full text-left px-3 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer flex items-center gap-2"
                           >
-                            <Shield className="w-3.5 h-3.5 text-slate-400" />
-                            Hàng đợi duyệt bài
-                          </Link>
-                        )}
+                            <LogOut className="w-3.5 h-3.5" />
+                            Đăng xuất
+                          </button>
+                        </div>
                       </div>
-
-                      {/* Ngăn cách đăng xuất */}
-                      <div className="border-t border-slate-100/80 mt-2 pt-2 px-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDropdownOpen(false);
-                            handleLogout();
-                          }}
-                          className="w-full text-left px-3 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer flex items-center gap-2"
-                        >
-                          <LogOut className="w-3.5 h-3.5" />
-                          Đăng xuất
-                        </button>
-                      </div>
-                    </div>
-                  </>
-                )}
+                    </>
+                  )}
+                </div>
               </div>
             )}
           </div>

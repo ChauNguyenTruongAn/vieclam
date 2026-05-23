@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Camera } from "lucide-react";
+import { Camera, X, FileText, Trash2, Check, AlertTriangle, UploadCloud } from "lucide-react";
 import { profileApi } from "../services/profileApi";
 import { useToast } from "../contexts/ToastContext";
 
@@ -395,9 +395,9 @@ const ProfilePage = () => {
                         <button
                           type="button"
                           onClick={() => removeTag(idx)}
-                          className="text-primary-400 hover:text-rose-600 font-bold hover:bg-rose-50 rounded-sm w-4 h-4 flex items-center justify-center transition-colors text-[10px]"
+                          className="text-primary-400 hover:text-rose-600 font-bold hover:bg-rose-50 rounded-sm w-4 h-4 flex items-center justify-center transition-colors"
                         >
-                          ✕
+                          <X className="w-3 h-3" />
                         </button>
                       </span>
                     ))}
@@ -452,7 +452,7 @@ const ProfilePage = () => {
                 <button
                   type="submit"
                   disabled={savingProfile}
-                  className="bg-linear-to-r from-primary-500 to-indigo-600 hover:from-primary-600 hover:to-indigo-700 text-white font-bold px-8 py-3 rounded-2xl shadow-lg shadow-primary-500/10 transition-all active:scale-[0.98] disabled:opacity-60 cursor-pointer text-sm"
+                  className="bg-primary-600 hover:bg-primary-700 text-white font-bold px-8 py-3 rounded-2xl shadow-lg shadow-primary-500/10 transition-all active:scale-[0.98] disabled:opacity-60 cursor-pointer text-sm"
                 >
                   {savingProfile ? (
                     <span className="flex items-center gap-2">
@@ -486,9 +486,7 @@ const ProfilePage = () => {
                   />
                   <div className="space-y-3 pointer-events-none">
                     <div className="w-12 h-12 bg-primary-50 text-primary-500 rounded-xl flex items-center justify-center mx-auto group-hover:scale-105 transition-all duration-300 shadow-xs">
-                      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                      </svg>
+                      <UploadCloud className="w-6 h-6 text-primary-550" />
                     </div>
                     <div>
                       <p className="text-sm font-bold text-slate-700">
@@ -531,9 +529,7 @@ const ProfilePage = () => {
                 /* Empty state */
                 <div className="text-center py-10 border border-dashed border-slate-200 rounded-2xl bg-slate-50/50 flex flex-col items-center justify-center gap-3">
                   <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
-                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
+                    <FileText className="w-6 h-6" />
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-slate-500">Bạn chưa tải lên CV nào.</p>
@@ -559,7 +555,7 @@ const ProfilePage = () => {
                           <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-sm ${
                             resume.isDefault ? "bg-emerald-100 text-emerald-600" : "bg-slate-100 text-slate-500"
                           }`}>
-                            📄
+                            <FileText className="w-4 h-4" />
                           </div>
                           
                           <div className="min-w-0">
@@ -585,9 +581,7 @@ const ProfilePage = () => {
                           className="w-7 h-7 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center transition-colors cursor-pointer shrink-0"
                           title="Xóa CV"
                         >
-                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
 
@@ -595,9 +589,7 @@ const ProfilePage = () => {
                       <div className="flex items-center justify-between mt-3.5 pt-2.5 border-t border-slate-100/50">
                         {resume.isDefault ? (
                           <span className="inline-flex items-center gap-1 bg-emerald-500/10 text-emerald-600 text-[10px] font-extrabold px-2 py-1 rounded-lg border border-emerald-500/10">
-                            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-                              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                            </svg>
+                            <Check className="w-3.5 h-3.5" />
                             CV MẶC ĐỊNH
                           </span>
                         ) : (
@@ -624,7 +616,7 @@ const ProfilePage = () => {
         <div className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs flex items-center justify-center z-50 p-4 animate-fade-in">
           <div className="bg-white rounded-3xl border border-slate-100 p-6 max-w-sm w-full shadow-2xl animate-scale-up">
             <div className="w-12 h-12 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center text-xl mb-4">
-              ⚠
+              <AlertTriangle className="w-6 h-6" />
             </div>
             <h4 className="text-base font-extrabold text-slate-900">Xác nhận xóa tài liệu?</h4>
             <p className="text-xs text-slate-500 mt-2 leading-relaxed">

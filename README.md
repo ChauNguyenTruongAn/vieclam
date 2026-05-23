@@ -218,4 +218,22 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
     *   Tự động tô màu tím và hiển thị thanh gạch chân động dưới liên kết trang tương ứng (Trang chủ, Việc làm, Quản lý tuyển dụng, Hàng đợi duyệt bài) để nâng cao trải nghiệm điều hướng.
 *   **Thiết kế lại huy hiệu và thông tin Vai trò (Role Display Redesign):**
     *   Redesign badge vai trò đè góc phải của Avatar thành vòng tròn nhỏ với icon Lucide (`Shield` cho Admin, `Briefcase` cho Employer, `User` cho Seeker) cùng các nền màu đơn sắc riêng biệt (vàng, tím, xanh lá).
-    *   Bên trong Dropdown Menu tài khoản, hiển thị vai trò dưới dạng một Pill Badge đơn sắc có kèm icon đi kèm, làm nổi bật thông tin đăng nhập của người dùng.
+    *   Bên trong Dropdown Menu tài khoản, hiển thị vai trò dưới dạng một Pill Badge đơn sắc có kèm icon đi kèm, làm nổi bật thông tin đăng nhập của người dùng.
+
+### 📅 23/05/2026 - Giai đoạn 31: Xanh Lục Bảo (Forest Green Theme), Redesign Dropdown Lề & Dashboard Tuyển dụng Premium
+*   **Chuyển đổi sang Tone Màu Xanh Lục Bảo (Forest Green Theme):**
+    *   Thay thế toàn bộ hệ màu chính (`primary`) từ tím Violet sang màu **Xanh Lục Bảo `#15803d`** và dải xám dịu mắt trong `index.css`.
+    *   Đồng bộ toàn bộ dải màu trên tất cả các trang, nút bấm và chi tiết việc làm sang tone xanh lục bảo hiện đại và sang trọng.
+*   **Redesign Dropdown Menu Tài khoản:**
+    *   Di chuyển vị trí khối Dropdown vào bên trong relative parent của Avatar tại `MainLayout.jsx`, loại bỏ triệt để hiện tượng dropdown bị lệch lề phải so với Avatar.
+    *   Thêm cấu hình `@keyframes scaleUp` và class tiện ích `animate-scale-up` để dropdown mở với hiệu ứng phóng to mượt mà.
+    *   Tối ưu hóa màu nền hover của các lựa chọn menu sang tone xanh lá dịu nhẹ (`bg-primary-50/50`).
+*   **Nâng cấp Bảng điều khiển Tuyển dụng (Employer Dashboard):**
+    *   Thiết kế lại phần Thống kê nhanh (Quick Stats Panel) sang phong cách Bento Grid cao cấp với icon Lucide chỉ thị riêng cho từng trường.
+    *   Bổ sung dải chỉ thị màu ở cạnh trái của các thẻ tin đăng tuyển dụng (Posted Jobs Card) tương ứng với các trạng thái duyệt ( Published - Lục, Pending - Vàng, Rejected - Đỏ).
+    *   Làm đẹp dropdown lựa chọn trạng thái ứng viên (Applications Tracker) dạng badge màu nhẹ tương phản dễ nhìn.
+*   **Đồng bộ hóa 100% Icons Lucide trên Toàn hệ thống:**
+    *   Quét sạch và loại bỏ hoàn toàn các emoji (`📋`, `📁`, `🔥`, `🎉`, `📄`, `⚠`, `💼`, `📍`, `⚡`) và các biểu tượng SVG tự vẽ còn sót lại tại các trang Admin, Profile, Job Detail, Post Job.
+    *   Thay thế bằng các biểu tượng Lucide đồng nhất, sắc nét như `Briefcase`, `Layers`, `Flame`, `CheckCircle2`, `MapPin`, `Sparkles`, `Trash2`, `Edit2`, `Plus`, `Search`, `Check`, `X`, `AlertTriangle`.
+*   **Kiểm thử Biên dịch:**
+    *   Chạy biên dịch thành công `npm run build` không phát sinh bất kỳ lỗi cú pháp hay thiếu import nào.

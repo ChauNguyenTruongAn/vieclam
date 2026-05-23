@@ -1,6 +1,6 @@
-// File: src/pages/PostJob.jsx
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Briefcase, MapPin, Sparkles, Plus, Check } from "lucide-react";
 import { masterDataApi } from "../services/masterDataApi";
 import { employerApi } from "../services/employerApi";
 import { useToast } from "../contexts/ToastContext";
@@ -179,7 +179,7 @@ const PostJob = () => {
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <span className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">
-              💼 Tuyển dụng nhân sự
+              <Briefcase className="w-3.5 h-3.5" /> Tuyển dụng nhân sự
             </span>
             <h1 className="text-3xl font-extrabold tracking-tight">
               Tạo tin tuyển dụng mới
@@ -376,9 +376,9 @@ const PostJob = () => {
                         : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100/80"
                     }`}
                   >
-                    <span>📍</span>
+                    <MapPin className="w-3.5 h-3.5" />
                     <span>{loc.name}</span>
-                    {isSelected && <span className="text-primary-600 font-extrabold ml-1">✓</span>}
+                    {isSelected && <Check className="w-3 h-3 text-primary-600 font-extrabold ml-1" />}
                   </button>
                 );
               })}
@@ -404,9 +404,9 @@ const PostJob = () => {
                         : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100/80"
                     }`}
                   >
-                    <span>⚡</span>
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>{skill.name}</span>
-                    {isSelected && <span className="text-emerald-600 font-extrabold ml-1">✓</span>}
+                    {isSelected && <Check className="w-3 h-3 text-emerald-600 font-extrabold ml-1" />}
                   </button>
                 );
               })}
@@ -436,7 +436,9 @@ const PostJob = () => {
                 {creatingSkill ? (
                   <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                 ) : (
-                  <span>+ Tạo Kỹ năng</span>
+                  <>
+                    <Plus className="w-3.5 h-3.5" /> Tạo Kỹ năng
+                  </>
                 )}
               </button>
             </div>
