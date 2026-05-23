@@ -428,13 +428,14 @@ public class JobPortalDbContext : DbContext
                 IsNegotiable = false,
                 JobLevel = JobLevel.Junior,
                 WorkType = WorkType.FullTime,
-                Description = "Giải quyết các khiếu nại, phản hồi của người",
-                Requirements = "Có kinh nghiệm 2 năm làm việc trong mảng Logistics hoặc SCM. Thành thạo tiếng Anh và Excel nâng cao.",
-                Benefits = "Môi trường làm việc thuộc top 1 nơi làm việc tốt nhất Việt Nam. Trợ cấp sữa, cơm trưa và BHXH đóng full lương.",
+                Description = "Giải quyết các khiếu nại, phản hồi của người dùng và đối tác tài xế thông qua hotline và email, nâng cao mức độ hài lòng dịch vụ.",
+                Requirements = "Kỹ năng giao tiếp và xử lý tình huống khéo léo. Chịu được áp lực cao. Có khả năng sử dụng tiếng Anh giao tiếp.",
+                Benefits = "Thưởng hiệu quả hàng tháng. Gói bảo hiểm chăm sóc sức khỏe toàn diện từ Grab.",
                 Status = JobStatus.Published,
-                CreatedAt = baseDate.AddDays(-3),
-                ExpirationDate = baseDate.AddMonths(2)
+                CreatedAt = baseDate.AddDays(-1),
+                ExpirationDate = baseDate.AddMonths(1)
             },
+
             new JobPost
             {
                 Id = Guid.Parse("aaaaaaaa-9999-9999-9999-aaaaaaaaaaaa"),
