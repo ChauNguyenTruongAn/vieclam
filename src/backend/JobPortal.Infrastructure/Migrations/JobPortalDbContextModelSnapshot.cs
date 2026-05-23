@@ -226,6 +226,9 @@ namespace JobPortal.Infrastructure.Migrations
                     b.Property<DateTime>("ExpirationDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IsHot")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsNegotiable")
                         .HasColumnType("bit");
 
@@ -276,6 +279,7 @@ namespace JobPortal.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 5, 19, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Phát triển các mô-đun dịch vụ RESTful API, tối ưu truy vấn SQL Server cho hệ thống Core Banking.",
                             ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = true,
                             IsNegotiable = false,
                             JobLevel = 2,
                             Quantity = 3,
@@ -295,6 +299,7 @@ namespace JobPortal.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 5, 20, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Xây dựng các Dashboard quản trị hệ thống phức tạp, tối ưu hóa tốc độ tải trang Core Web Vitals cho đối tác nước ngoài.",
                             ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = false,
                             IsNegotiable = false,
                             JobLevel = 3,
                             Quantity = 2,
@@ -314,6 +319,7 @@ namespace JobPortal.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 5, 21, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Thiết kế kiến trúc hệ thống Microservices, thiết lập đường ống CI/CD tự động hóa hạ tầng đám mây AWS.",
                             ExpirationDate = new DateTime(2026, 6, 5, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = false,
                             IsNegotiable = true,
                             JobLevel = 4,
                             Quantity = 1,
@@ -331,6 +337,7 @@ namespace JobPortal.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 5, 18, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Quản lý và điều hành đội ngũ kinh doanh dự án Vinhomes, hỗ trợ tư vấn khách hàng VIP, thúc đẩy doanh số bán hàng.",
                             ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = true,
                             IsNegotiable = false,
                             JobLevel = 4,
                             Quantity = 5,
@@ -350,6 +357,7 @@ namespace JobPortal.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 5, 17, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Nghiên cứu từ khóa, tối ưu hóa on-page/off-page cho website Shopee.vn, theo dõi hiệu quả traffic và thứ hạng công cụ tìm kiếm.",
                             ExpirationDate = new DateTime(2026, 7, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = true,
                             IsNegotiable = false,
                             JobLevel = 2,
                             Quantity = 2,
@@ -369,6 +377,7 @@ namespace JobPortal.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 5, 16, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Hỗ trợ kiểm toán viên chính thực hiện quy trình kiểm toán tại doanh nghiệp khách hàng, đối chiếu chứng từ sổ sách kế toán.",
                             ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = false,
                             IsNegotiable = true,
                             JobLevel = 1,
                             Quantity = 10,
@@ -386,6 +395,7 @@ namespace JobPortal.Infrastructure.Migrations
                             CreatedAt = new DateTime(2026, 5, 20, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Lập kế hoạch tuyển dụng, tìm kiếm ứng viên qua các kênh, thực hiện phỏng vấn vòng sơ loại cho các vị trí non-tech.",
                             ExpirationDate = new DateTime(2026, 6, 21, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsHot = false,
                             IsNegotiable = false,
                             JobLevel = 2,
                             Quantity = 2,

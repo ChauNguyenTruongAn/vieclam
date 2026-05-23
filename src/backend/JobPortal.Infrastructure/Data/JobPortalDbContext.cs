@@ -179,6 +179,7 @@ public class JobPortalDbContext : DbContext
                 Requirements = "Có ít nhất 1-2 năm kinh nghiệm làm việc thực tế với ASP.NET Core, C#, EF Core. Nắm chắc kiến trúc OOP.",
                 Benefits = "Mức lương cạnh tranh, thưởng tháng 13 + thưởng hiệu quả dự án. Bảo hiểm FPT Care cao cấp dành riêng cho nhân viên.",
                 Status = JobStatus.Published,
+                IsHot = true,
                 CreatedAt = baseDate.AddDays(-2),
                 ExpirationDate = baseDate.AddMonths(1)
             },
@@ -236,6 +237,7 @@ public class JobPortalDbContext : DbContext
                 Requirements = "Tối thiểu 3 năm kinh nghiệm trong lĩnh vực Bất động sản, kỹ năng đàm phán thuyết phục tốt. Có khả năng chịu áp lực cao.",
                 Benefits = "Hoa hồng hấp dẫn theo doanh số, thưởng nóng dự án. Nghỉ dưỡng hàng năm tại các cơ sở Vinpearl.",
                 Status = JobStatus.Published,
+                IsHot = true,
                 CreatedAt = baseDate.AddDays(-3),
                 ExpirationDate = baseDate.AddMonths(1)
             },
@@ -255,6 +257,7 @@ public class JobPortalDbContext : DbContext
                 Requirements = "1-2 năm kinh nghiệm làm SEO chuyên sâu, sử dụng thành thạo Google Search Console, Ahrefs, Screaming Frog.",
                 Benefits = "Môi trường trẻ trung năng động. Trợ cấp ăn trưa, trà chiều miễn phí tại văn phòng Shopee.",
                 Status = JobStatus.Published,
+                IsHot = true,
                 CreatedAt = baseDate.AddDays(-4),
                 ExpirationDate = baseDate.AddMonths(2)
             },
