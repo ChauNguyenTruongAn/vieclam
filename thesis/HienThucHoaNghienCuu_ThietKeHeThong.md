@@ -206,3 +206,110 @@ graph TD
     3.  Admin click xem chi tiết nội dung tin đăng tuyển.
     4.  *Trường hợp 1 (Duyệt tin):* Admin click nút "Duyệt". Hệ thống chuyển trạng thái sang `Published` và hiển thị tin công khai trên trang chủ.
     5.  *Trường hợp 2 (Từ chối):* Admin click nút "Từ chối". Hệ thống mở popup yêu cầu Admin nhập lý do từ chối. Sau khi Admin nhập lý do và bấm "Xác nhận", hệ thống chuyển trạng thái sang `Rejected` kèm lý do lưu vào DB để phản hồi cho nhà tuyển dụng.
+
+---
+
+## 3.5. Kiến trúc Hệ thống & Môi trường Triển khai
+
+### 3.5.1. Sơ đồ Kiến trúc Hệ thống (System Architecture Diagram)
+
+Hệ thống ViệcLàmViệt sử dụng mô hình kiến trúc phân tầng đa lớp (Multi-tier Architecture), thiết kế tách biệt hoàn toàn giữa client-side và server-side qua mô hình dưới đây:
+
+```mermaid
+graph TD
+    %% Tầng Client
+    subgraph ClientLayer [Tầng Trình duyệt - Client Side]
+        ReactClient[ReactJS SPA / Vite]
+        AxiosRequest[Axios Client - HTTP Request]
+    end
+
+    %% Tầng Reverse Proxy (Docker/Nginx)
+    subgraph ProxyLayer [Tầng Điều phối - Reverse Proxy]
+        NginxProxy[Nginx Web Server / Port 80]
+    end
+
+    %% Tầng Application (Backend)
+    subgraph ApplicationLayer [Tầng Nghiệp vụ - Server Side]
+        APIControllers[API Controllers / Port 8080]
+        ApplicationService[Application Services]
+        EFCore[Entity Framework Core / Fluent API]
+    end
+
+    %% Tầng Lưu trữ & DB
+    subgraph DataLayer [Tầng Dữ liệu - Data & Storage]
+        SQLServer[(MS SQL Server / Port 1433)]
+        PhysicalFiles[(Server Filesystem / wwwroot)]
+    end
+
+    %% Mối liên kết luồng dữ liệu
+    ReactClient -->|Tương tác người dùng| AxiosRequest
+    AxiosRequest -->|1. Gọi API / Tải CV| NginxProxy
+    NginxProxy -->|2. Route static files| ReactClient
+    NginxProxy -->|3. Proxy /api requests| APIControllers
+    APIControllers -->|Gọi dịch vụ| ApplicationService
+    ApplicationService -->|Truy vấn Linq| EFCore
+    EFCore -->|4. Lưu/Truy xuất dữ liệu| SQLServer
+    ApplicationService -->|5. Đọc/Ghi file tĩnh| PhysicalFiles
+
+    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:2px;
+    classDef proxy fill:#f3e8ff,stroke:#a855f7,stroke-width:2px;
+    classDef server fill:#dcfce7,stroke:#15803d,stroke-width:2px;
+    classDef data fill:#fee2e2,stroke:#ef4444,stroke-width:2px;
+
+    class ReactClient,AxiosRequest client;
+    class NginxProxy proxy;
+    class APIControllers,ApplicationService,EFCore server;
+    class SQLServer,PhysicalFiles data;
+```
+
+---
+
+### 3.5.2. Công nghệ sử dụng trong Hệ thống
+
+#### 1. Công nghệ Giao diện (Frontend)
+*   **Thư viện lõi:** ReactJS (Phiên bản 18) kết cấu dạng Single Page Application (SPA).
+*   **Trình quản lý định tuyến:** React Router DOM (Phiên bản 6) phân luồng bảo vệ Route thông qua Token Claims.
+*   **Kiến trúc CSS:** Vanilla CSS tùy biến kết cấu màu đơn sắc **Forest Green (#15803d)** kết hợp các biến CSS (CSS Variables) để quản lý màu sắc hệ thống tập trung.
+*   **Thư viện Icons:** Lucide React đồng bộ hệ thống biểu tượng.
+*   **Cơ chế HTTP:** Axios Client tích hợp interceptors tự động đính kèm Token trong header `Authorization: Bearer <Token>`.
+
+#### 2. Công nghệ Nghiệp vụ (Backend)
+*   **Framework:** ASP.NET Core 8.0 Web API viết bằng ngôn ngữ C# 12.
+*   **Mô hình thiết kế:** Clean Architecture phân tách 4 lớp dự án độc lập (`Domain`, `Application`, `Infrastructure`, `API`).
+*   **Truy cập dữ liệu:** Entity Framework Core 8.0 (Code-First) cấu hình mối quan hệ qua Fluent API.
+*   **Mã hóa và Bảo mật:** 
+    *   Xác thực bằng `Microsoft.AspNetCore.Authentication.JwtBearer`.
+    *   Mã hóa mật khẩu bằng thuật toán băm `BCrypt.Net-Next`.
+
+#### 3. Cơ sở dữ liệu & Lưu trữ tĩnh
+*   **Cơ sở dữ liệu:** Microsoft SQL Server.
+*   **Lưu trữ tệp:** Lưu trữ vật lý trực tiếp trên thư mục tĩnh `wwwroot/` của máy chủ ứng dụng Web (được truy cập công khai qua Middleware `app.UseStaticFiles()`):
+    *   `wwwroot/avatars/`: Lưu trữ tệp ảnh thẻ đại diện của ứng viên.
+    *   `wwwroot/resumes/`: Lưu trữ file tệp CV định dạng PDF của ứng viên.
+    *   `wwwroot/logos/`: Lưu trữ logo của doanh nghiệp tuyển dụng.
+    *   `wwwroot/covers/`: Lưu trữ hình ảnh bìa (Cover) của trang doanh nghiệp.
+
+---
+
+### 3.5.3. Môi trường Triển khai và Vận hành
+
+Dự án được đóng gói container hóa hoàn chỉnh qua **Docker và Docker Compose** giúp đơn giản hóa môi trường triển khai thực tế trên cả môi trường Local Development lẫn Production Server (Linux/Windows Server):
+
+#### 1. Môi trường Containerization (Docker Services)
+Hệ thống được chia tách thành 3 dịch vụ Container riêng biệt trong file cấu hình `docker-compose.yml`:
+*   **Dịch vụ Cơ sở dữ liệu (Container: `jobportal-db`):** 
+    *   *Image:* `mcr.microsoft.com/mssql/server:2022-latest`
+    *   *Port nội bộ/ngoài:* `1433`
+    *   *Vai trò:* Chạy SQL Server 2022, dữ liệu DB được ánh xạ lưu trữ lâu dài thông qua volume `mssql-data` để không bị mất dữ liệu khi khởi động lại container.
+*   **Dịch vụ API Backend (Container: `jobportal-api`):**
+    *   *Dockerfile:* [Dockerfile.backend](file:///d:/dotnet/jobportal/docker/Dockerfile.backend)
+    *   *Port ngoài:* `5067`, Port nội bộ: `8080`
+    *   *Vai trò:* Chạy API .NET 8, kết nối với container DB qua tên host dịch vụ `sqlserver` trong mạng nội bộ. Ánh xạ volume `backend-uploads` trỏ vào thư mục `wwwroot` để lưu trữ và phân phối tệp tải lên (CV, ảnh) lâu dài.
+*   **Dịch vụ Web Frontend (Container: `jobportal-web`):**
+    *   *Dockerfile:* [Dockerfile.frontend](file:///d:/dotnet/jobportal/docker/Dockerfile.frontend)
+    *   *Port ngoài:* `5173`, Port nội bộ: `80` (chạy qua máy chủ web Nginx).
+    *   *Vai trò:* Serve toàn bộ file React tĩnh đã build và điều phối các yêu cầu API, tệp tĩnh thông qua file cấu hình [nginx.conf](file:///d:/dotnet/jobportal/docker/nginx.conf) đóng vai trò làm Reverse Proxy.
+
+#### 2. Sơ đồ mạng nội bộ Docker (Bridge Network)
+Cả 3 container cùng kết nối chung một mạng ảo mang tên `jobportal-network` chế độ `bridge` giúp chúng giao tiếp chéo với nhau dễ dàng thông qua tên dịch vụ (ví dụ backend kết nối tới DB qua địa chỉ `sqlserver:1433`) nhưng vẫn đảm bảo tính cô lập và bảo mật cao so với mạng internet bên ngoài.
+
