@@ -190,4 +190,15 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
 *   **Trang chủ Premium với Tin tuyển dụng Nổi bật (HOT):** Nâng cấp giao diện trang chủ `HomePage.jsx` với khu vực **"Việc Làm Nổi Bật (HOT)"** dạng lưới 3 cột tinh tế kèm huy hiệu `HOT` nổi bật bên cạnh danh sách "Việc làm mới nhất" truyền thống.
 *   **Định dạng văn bản thông minh (Multi-line & List formatting):** Xây dựng helper `formatTextToHtml` tự động chuyển đổi văn bản xuống dòng từ textarea thành các đoạn văn `<p>`, thẻ xuống dòng `<br/>` và tự động nhóm các dòng có dấu gạch đầu dòng `-` hoặc số `1.` thành các thẻ danh sách `<ul>`, `<ol>` tương ứng trên giao diện chi tiết công việc `JobDetailPage.jsx`.
 *   **Tạo Kỹ năng mới từ Nhà tuyển dụng:** Thiết lập API `/employer/skills` và tích hợp ô nhập kèm nút tạo nhanh kỹ năng trực tiếp tại trang đăng tuyển `PostJob.jsx`, tự động cập nhật danh sách kỹ năng trên UI và gán chọn nhanh cho tin đăng hiện tại.
-*   **Quản lý Ngành nghề cho Admin (Category CRUD):** Xây dựng `AdminCategoryController.cs` và mở rộng `AdminDashboard.jsx` theo cấu trúc Tab hiện đại: Tab 1 quản lý phê duyệt tin tuyển dụng, Tab 2 cho phép Admin thực hiện CRUD ngành nghề (Thêm, Sửa tên, Xóa) có ràng buộc an toàn (chặn xóa nếu ngành nghề đó đang có tin tuyển dụng liên kết).
+*   **Quản lý Ngành nghề cho Admin (Category CRUD):** Xây dựng `AdminCategoryController.cs` và mở rộng `AdminDashboard.jsx` theo cấu trúc Tab hiện đại: Tab 1 quản lý phê duyệt tin tuyển dụng, Tab 2 cho phép Admin thực hiện CRUD ngành nghề (Thêm, Sửa tên, Xóa) có ràng buộc an toàn (chặn xóa nếu ngành nghề đó đang có tin tuyển dụng liên kết).
+
+### 📅 23/05/2026 - Giai đoạn 29: Giao diện Tím Violet, Trang chủ phong phú (Employers, Why Choose Us, Newsletter), Việc làm 2 cột & Cấu hình Tin nổi bật Admin
+*   **Tone màu Violet Premium:** Đổi màu chủ đạo hệ thống sang màu Tím Violet (`#7c3aed`) cao cấp thông qua cấu hình `@theme` trong `index.css`.
+*   **Nâng cấp trang chủ đa thành phần giống cổng việc làm thật:**
+    *   Chia danh sách việc làm mới nhất thành bố cục 2 cột song song (`grid-cols-1 md:grid-cols-2 gap-6`).
+    *   Bổ sung phần **Top Employers** dạng lưới logo các doanh nghiệp lớn (FPT Software, Vingroup, Shopee, EY Vietnam) kèm liên kết nhanh và đếm việc làm thực tế.
+    *   Thêm phần **Why Choose Us** làm nổi bật ưu thế nền tảng và **Bản tin việc làm (Newsletter)** đăng ký nhận tin tiện lợi.
+    *   Nâng cấp thiết kế **Thanh tìm kiếm** với icon đẹp mắt, đổ bóng sâu và gradient.
+*   **Admin Cấu hình tin nổi bật thủ công:**
+    *   Xây dựng API `GET /api/admin/jobs` lấy tất cả tin tuyển dụng và `PUT /api/admin/jobs/{id}/toggle-hot` để đổi trạng thái nổi bật.
+    *   Bổ sung Tab **"Cấu hình Tin nổi bật"** trong `AdminDashboard.jsx` với giao diện toggle bật/tắt cờ `IsHot` mượt mà cho mọi bài viết.
