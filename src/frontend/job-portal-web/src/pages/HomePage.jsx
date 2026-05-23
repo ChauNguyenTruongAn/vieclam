@@ -42,6 +42,7 @@ const HomePage = () => {
   // Email đăng ký bản tin tuyển dụng
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [logoErrors, setLogoErrors] = useState({});
 
   // 2. Quản lý State cho Form Tìm kiếm
   const [searchForm, setSearchForm] = useState({
@@ -190,7 +191,7 @@ const HomePage = () => {
     {
       id: "44444444-4444-4444-4444-444444444444",
       name: "FPT Software",
-      logo: "https://img.vietnamworks.com/pictureprofile/vnw/logo_fpt_software.png",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/1/11/FPT_logo.svg",
       industry: "Công nghệ thông tin",
       desc: "Doanh nghiệp chuyển đổi số toàn cầu hàng đầu Việt Nam.",
       jobsCount: 3,
@@ -198,7 +199,7 @@ const HomePage = () => {
     {
       id: "44444444-4444-4444-4444-444444444445",
       name: "Vingroup",
-      logo: "https://img.vietnamworks.com/pictureprofile/vnw/logo_vingroup.png",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Vingroup_Logo.png",
       industry: "Đa ngành",
       desc: "Tập đoàn kinh tế tư nhân lớn nhất Việt Nam.",
       jobsCount: 1,
@@ -206,7 +207,7 @@ const HomePage = () => {
     {
       id: "44444444-4444-4444-4444-444444444446",
       name: "Shopee Vietnam",
-      logo: "https://logodownload.org/wp-content/uploads/2020/09/shopee-logo-1.png",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg",
       industry: "Thương mại điện tử",
       desc: "Nền tảng mua sắm trực tuyến hàng đầu Đông Nam Á.",
       jobsCount: 2,
@@ -214,7 +215,7 @@ const HomePage = () => {
     {
       id: "44444444-4444-4444-4444-444444444447",
       name: "EY Vietnam",
-      logo: "https://logodownload.org/wp-content/uploads/2021/03/ey-ernst-young-logo-0.png",
+      logo: "https://upload.wikimedia.org/wikipedia/commons/3/34/Ernst_%26_Young_logo.svg",
       industry: "Kiểm toán & Tư vấn tài chính",
       desc: "Một trong 4 hãng kiểm toán Big Four lớn nhất hành tinh.",
       jobsCount: 1,
@@ -468,11 +469,12 @@ const HomePage = () => {
                           to={`/companies/${job.company.id}`}
                           className="w-11 h-11 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0 hover:scale-105 transition-transform"
                         >
-                          {job.company.logoUrl ? (
+                          {job.company.logoUrl && !logoErrors[job.id] ? (
                             <img
                               src={getFullUrl(job.company.logoUrl)}
                               alt={job.company.companyName}
                               className="object-contain w-full h-full p-1"
+                              onError={() => setLogoErrors(prev => ({ ...prev, [job.id]: true }))}
                             />
                           ) : (
                             <span className="text-base font-bold text-primary-600">
@@ -568,7 +570,18 @@ const HomePage = () => {
               >
                 <div className="flex flex-col items-center">
                   <div className="w-14 h-14 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-center p-2 mb-3 group-hover:scale-105 transition-transform duration-300">
-                    <img src={emp.logo} alt={emp.name} className="object-contain w-full h-full" />
+                    {emp.logo && !logoErrors[emp.id] ? (
+                      <img 
+                        src={emp.logo} 
+                        alt={emp.name} 
+                        className="object-contain w-full h-full" 
+                        onError={() => setLogoErrors(prev => ({ ...prev, [emp.id]: true }))}
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-primary-50 text-primary-650 flex items-center justify-center font-bold text-lg rounded-xl">
+                        {emp.name.charAt(0)}
+                      </div>
+                    )}
                   </div>
                   <h3 className="font-extrabold text-slate-900 text-xs md:text-sm mb-1">{emp.name}</h3>
                   <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-3 block">{emp.industry}</span>

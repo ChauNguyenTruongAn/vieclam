@@ -8,6 +8,7 @@ const CompanyPage = () => {
   const { id } = useParams();
   const [company, setCompany] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [logoError, setLogoError] = useState(false);
 
   // Helper helper to get static file URLs
   const getFullUrl = (path) => {
@@ -77,11 +78,12 @@ const CompanyPage = () => {
           <div className="flex flex-col md:flex-row items-center md:items-end gap-5 w-full md:w-auto">
             {/* Logo */}
             <div className="w-28 h-28 bg-white rounded-2xl shadow-md border border-slate-100 flex items-center justify-center overflow-hidden p-2 flex-shrink-0">
-              {company.logoUrl ? (
+              {company.logoUrl && !logoError ? (
                 <img
                   src={getFullUrl(company.logoUrl)}
                   alt={company.companyName}
                   className="object-contain w-full h-full"
+                  onError={() => setLogoError(true)}
                 />
               ) : (
                 <span className="text-5xl font-extrabold text-primary-500">
