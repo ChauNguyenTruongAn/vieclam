@@ -38,6 +38,9 @@ const JobsPage = () => {
   const [categories, setCategories] = useState([]);
   const [locations, setLocations] = useState([]);
   
+  // State thống kê thực tế từ database
+  const [stats, setStats] = useState({ activeJobsCount: 0, companiesCount: 0, applicationsCount: 0 });
+  
   // State kỹ năng ứng viên để tính độ tương thích
   const [candidateSkills, setCandidateSkills] = useState(null);
 
@@ -72,18 +75,22 @@ const JobsPage = () => {
     fetchCandidateSkills();
   }, [user]);
 
-  // Load danh mục & địa điểm làm dữ liệu cho bộ lọc
+  // Load danh mục, địa điểm & thống kê làm dữ liệu bộ lọc
   useEffect(() => {
     const fetchFiltersData = async () => {
       try {
-        const [categoriesData, locationsData] = await Promise.all([
+        const [categoriesData, locationsData, statsData] = await Promise.all([
           masterDataApi.getCategories(),
-          masterDataApi.getLocations()
+          masterDataApi.getLocations(),
+          masterDataApi.getStats()
         ]);
         setCategories(categoriesData || []);
         setLocations(locationsData || []);
+        if (statsData) {
+          setStats(statsData);
+        }
       } catch (error) {
-        console.error("Lỗi khi tải danh sách bộ lọc:", error);
+        console.error("Lỗi khi tải danh sách bộ lọc và thống kê:", error);
       }
     };
     fetchFiltersData();
@@ -157,16 +164,22 @@ const JobsPage = () => {
           </div>
           <div className="flex items-center gap-4 flex-wrap md:flex-nowrap w-full md:w-auto">
             <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex-1 min-w-[125px] text-center shadow-2xs">
-              <div className="text-xl font-black text-primary-600">12,550+</div>
+              <div className="text-xl font-black text-primary-600">
+                {stats.activeJobsCount?.toLocaleString() || "0"}+
+              </div>
               <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Việc làm mới</div>
             </div>
             <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex-1 min-w-[125px] text-center shadow-2xs">
-              <div className="text-xl font-black text-indigo-600">850+</div>
+              <div className="text-xl font-black text-indigo-600">
+                {stats.companiesCount?.toLocaleString() || "0"}+
+              </div>
               <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Nhà tuyển dụng</div>
             </div>
             <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex-1 min-w-[125px] text-center shadow-2xs">
-              <div className="text-xl font-black text-rose-500">98%</div>
-              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Lượt phản hồi</div>
+              <div className="text-xl font-black text-rose-500">
+                {stats.applicationsCount?.toLocaleString() || "0"}+
+              </div>
+              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Lượt ứng tuyển</div>
             </div>
           </div>
         </div>
