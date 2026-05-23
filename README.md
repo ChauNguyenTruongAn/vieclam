@@ -260,4 +260,16 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
 *   **Thay đổi thương hiệu:** Chuyển đổi tên thương hiệu toàn hệ thống từ tiếng Anh `JobPortal` sang tên thuần Việt **ViệcLàmViệt** (ViệcLàm.Việt) đồng bộ từ tiêu đề trang `index.html`, header, footer đến các nhãn trang chủ.
 *   **Thiết kế Logo mới:** Overwrite logo [favicon.svg](file:///d:/dotnet/jobportal/src/frontend/job-portal-web/public/favicon.svg) với thiết kế vòng bo tròn gradient xanh lục cao cấp, chứa biểu tượng cách điệu chữ **V** (ViệcLàmViệt) kết hợp quai xách Vali (Briefcase) tượng trưng cho việc làm.
 *   **Đồng bộ Tab & Navbar:** Cập nhật file `index.html` để nạp logo favicon mới lên trình duyệt tab. Thêm thẻ ảnh logo favicon đính kèm chữ ViệcLàmViệt trên thanh điều hướng Navbar và Footer.
+
+### 📅 23/05/2026 - Giai đoạn 37: Chức năng Chỉnh sửa và Xóa tin tuyển dụng dành cho Nhà tuyển dụng
+*   **Backend:**
+    *   Bổ sung phương thức `UpdateJobPostAsync` và `DeleteJobPostAsync` trong `JobService.cs` và `IJobService.cs`.
+    *   Xây dựng các endpoint `PUT /api/job/{id}` và `DELETE /api/job/{id}` trong `JobController.cs` phân quyền role `Employer`, thực hiện kiểm tra kiểm soát quyền sở hữu doanh nghiệp chéo (Cross-tenant security) trước khi cho phép cập nhật hoặc xóa tin.
+    *   Tự động hoàn trả trạng thái tin tuyển dụng đã chỉnh sửa về `Pending` (Chờ duyệt) để quản trị viên (Admin) phê duyệt lại.
+*   **Frontend:**
+    *   Bổ sung `updateJobPost` và `deleteJobPost` trong `employerApi.js` kết nối trực tiếp với backend.
+    *   Khai báo route `/employer/edit-job/:id` ánh xạ tới component `PostJob.jsx` trong `App.jsx`.
+    *   Cải tiến `PostJob.jsx` hỗ trợ Edit Mode: Tự động tải thông tin cũ của bài viết theo `id` từ url, chuẩn hóa định dạng thời gian input date, đổi tiêu đề thành "Chỉnh sửa tin tuyển dụng" và đổi nút submit để gọi `updateJobPost`.
+    *   Cải tiến `EmployerDashboard.jsx`: Thêm cụm nút hành động gồm **Chi tiết**, **Sửa** (icon `Edit` màu xanh lá), và **Xóa** (icon `Trash2` màu đỏ hồng). Khi click xóa, hiển thị prompt xác nhận trước khi thực hiện gọi API và cập nhật state danh sách cục bộ lập tức.
+
 

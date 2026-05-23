@@ -42,5 +42,11 @@ export const employerApi = {
 
   // Xem profile ứng viên (public view dành cho employer)
   getCandidateProfile: (userId) => axiosClient.get(`/employer/candidate/${userId}`),
+
+  // Cập nhật tin tuyển dụng
+  updateJobPost: (id, jobData) => axiosClient.put(`/job/${id}`, jobData),
+
+  // Xóa tin tuyển dụng
+  deleteJobPost: (id) => axiosClient.delete(`/job/${id}`),
 };
 

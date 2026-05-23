@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   Briefcase, Camera, FolderOpen, Building2, FileText, Users, Calendar,
   DollarSign, AlertCircle, Eye, X, Mail, Phone, GraduationCap,
-  Award, Plus, ExternalLink, Settings, ChevronDown, CheckCircle2
+  Award, Plus, ExternalLink, Settings, ChevronDown, CheckCircle2,
+  Edit, Trash2
 } from "lucide-react";
 import { employerApi } from "../services/employerApi";
 import { useAuth } from "../contexts/AuthContext";
@@ -105,6 +106,19 @@ const EmployerDashboard = () => {
       showToast("Cập nhật trạng thái thành công!");
     } catch (error) {
       console.error(error);
+    }
+  };
+
+  const handleDeleteJob = async (jobId) => {
+    if (window.confirm("Bạn có chắc chắn muốn xóa tin tuyển dụng này không? Hành động này không thể hoàn tác.")) {
+      try {
+        await employerApi.deleteJobPost(jobId);
+        setJobs((prev) => prev.filter((job) => job.id !== jobId));
+        showToast("Xóa tin tuyển dụng thành công!", "success");
+      } catch (error) {
+        console.error("Lỗi khi xóa tin tuyển dụng:", error);
+        showToast("Không thể xóa tin tuyển dụng này. Vui lòng thử lại sau.", "danger");
+      }
     }
   };
 
@@ -273,9 +287,17 @@ const EmployerDashboard = () => {
                             {job.status === "Published" ? "Đang hiển thị" : job.status === "Pending" ? "Chờ duyệt" : job.status === "Rejected" ? "Từ chối" : "Đã đóng"}
                           </span>
                         </div>
-                        <Link to={`/jobs/${job.id}`} className="text-sm text-slate-500 hover:text-slate-900 font-medium px-3 py-1.5 border border-slate-200 rounded hover:bg-slate-100 transition-colors">
-                          Chi tiết
-                        </Link>
+                        <div className="flex items-center gap-2">
+                          <Link to={`/jobs/${job.id}`} className="text-xs text-slate-500 hover:text-slate-900 font-medium px-2.5 py-1.5 border border-slate-200 rounded hover:bg-slate-100 transition-colors">
+                            Chi tiết
+                          </Link>
+                          <Link to={`/employer/edit-job/${job.id}`} className="text-xs text-primary-600 hover:text-primary-800 font-medium px-2.5 py-1.5 border border-primary-200 rounded hover:bg-primary-50 transition-colors flex items-center gap-1">
+                            <Edit className="w-3.5 h-3.5" /> Sửa
+                          </Link>
+                          <button onClick={() => handleDeleteJob(job.id)} className="text-xs text-rose-600 hover:text-rose-800 font-medium px-2.5 py-1.5 border border-rose-200 rounded hover:bg-rose-50 transition-colors flex items-center gap-1">
+                            <Trash2 className="w-3.5 h-3.5" /> Xóa
+                          </button>
+                        </div>
                       </div>
 
                     </div>

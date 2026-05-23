@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { Briefcase, MapPin, Sparkles, Plus, Check } from "lucide-react";
 import { masterDataApi } from "../services/masterDataApi";
 import { employerApi } from "../services/employerApi";
+import { jobApi } from "../services/jobApi";
 import { useToast } from "../contexts/ToastContext";
 
 const PostJob = () => {
   const navigate = useNavigate();
+  const { id } = useParams();
   const { showToast } = useToast();
   const [loading, setLoading] = useState(false);
 
@@ -54,6 +56,38 @@ const PostJob = () => {
     };
     fetchMasterData();
   }, []);
+
+  useEffect(() => {
+    if (id) {
+      const fetchJobDetails = async () => {
+        try {
+          const data = await jobApi.getById(id);
+          if (data) {
+            setFormData({
+              title: data.title || "",
+              categoryId: data.category?.id || "",
+              quantity: data.quantity || 1,
+              salaryMin: data.salaryMin !== null && data.salaryMin !== undefined ? data.salaryMin : "",
+              salaryMax: data.salaryMax !== null && data.salaryMax !== undefined ? data.salaryMax : "",
+              isNegotiable: data.isNegotiable || false,
+              jobLevel: data.jobLevel || "Fresher",
+              workType: data.workType || "FullTime",
+              description: data.description || "",
+              requirements: data.requirements || "",
+              benefits: data.benefits || "",
+              expirationDate: data.expirationDate ? data.expirationDate.split("T")[0] : "",
+              locationIds: data.locations ? data.locations.map(l => l.id) : [],
+              skillIds: data.skills ? data.skills.map(s => s.id) : [],
+            });
+          }
+        } catch (error) {
+          console.error("Lỗi khi tải thông tin chi tiết bài đăng:", error);
+          showToast("Không thể tải thông tin tin tuyển dụng này.", "danger");
+        }
+      };
+      fetchJobDetails();
+    }
+  }, [id]);
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -160,8 +194,13 @@ const PostJob = () => {
         workType: formData.workType,
       };
 
-      await employerApi.createJobPost(payload);
-      showToast("Đăng tin tuyển dụng thành công! Đang chuyển hướng...", "success");
+      if (id) {
+        await employerApi.updateJobPost(id, payload);
+        showToast("Cập nhật tin tuyển dụng thành công! Đang chuyển hướng...", "success");
+      } else {
+        await employerApi.createJobPost(payload);
+        showToast("Đăng tin tuyển dụng thành công! Đang chuyển hướng...", "success");
+      }
       setTimeout(() => {
         navigate("/employer/dashboard");
       }, 1500);
@@ -178,8 +217,12 @@ const PostJob = () => {
       {/* Thay thế khối Header cũ bằng bố cục 2 cột (Title + Tips) */}
       <div className="flex flex-col lg:flex-row gap-12 mb-10">
         <div className="flex-1">
-          <h1 className="text-4xl font-black text-slate-900 tracking-tight">Tạo tin tuyển dụng</h1>
-          <p className="text-slate-500 mt-3 font-medium">Bạn đang tạo một cơ hội nghề nghiệp mới. Hãy cung cấp thông tin thật chi tiết để thu hút ứng viên chất lượng nhất.</p>
+          <h1 className="text-4xl font-black text-slate-900 tracking-tight">
+            {id ? "Chỉnh sửa tin tuyển dụng" : "Tạo tin tuyển dụng"}
+          </h1>
+          <p className="text-slate-500 mt-3 font-medium">
+            {id ? "Bạn đang chỉnh sửa tin tuyển dụng hiện tại. Mọi thay đổi sẽ cần được phê duyệt lại bởi Admin." : "Bạn đang tạo một cơ hội nghề nghiệp mới. Hãy cung cấp thông tin thật chi tiết để thu hút ứng viên chất lượng nhất."}
+          </p>
         </div>
 
         {/* Tips Side-card */}
@@ -515,7 +558,7 @@ const PostJob = () => {
               {loading && (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
               )}
-              {loading ? "Đang gửi yêu cầu..." : "Đăng Tin Tuyển Dụng"}
+              {loading ? "Đang gửi yêu cầu..." : id ? "Lưu thay đổi" : "Đăng Tin Tuyển Dụng"}
             </button>
           </div>
         </form>
