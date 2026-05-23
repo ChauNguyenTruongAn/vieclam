@@ -226,6 +226,7 @@ public async Task<IEnumerable<object>> GetApplicationsForEmployerAsync(Guid user
 
     return await _context.Applications
         .Include(a => a.JobPost)
+            .ThenInclude(jp => jp.Skills)
         .Include(a => a.SeekerProfile)
             .ThenInclude(s => s.User)
         .Include(a => a.Resume)
@@ -239,6 +240,8 @@ public async Task<IEnumerable<object>> GetApplicationsForEmployerAsync(Guid user
             CandidateName = a.SeekerProfile.FullName,
             CandidateEmail = a.SeekerProfile.User.Email,
             CandidatePhone = a.SeekerProfile.Phone,
+            CandidateSkills = a.SeekerProfile.SkillsSummary,
+            JobSkills = a.JobPost.Skills.Select(s => s.Name).ToList(),
             ResumeUrl = a.Resume.FileUrl,
             ResumeFileName = a.Resume.FileName,
             a.AppliedAt,
