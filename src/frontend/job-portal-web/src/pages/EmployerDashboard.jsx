@@ -1,6 +1,6 @@
-// File: src/pages/EmployerDashboard.jsx
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Briefcase, Camera } from "lucide-react";
 import { employerApi } from "../services/employerApi";
 import { useAuth } from "../contexts/AuthContext";
 import { useToast } from "../contexts/ToastContext";
@@ -176,14 +176,11 @@ const EmployerDashboard = () => {
   return (
     <div className="container-custom py-10 min-h-screen">
       {/* Header Banner Section */}
-      <div className="relative bg-gradient-to-r from-primary-700 via-primary-600 to-indigo-600 text-white rounded-3xl p-8 md:p-10 mb-8 shadow-lg overflow-hidden">
-        <div className="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full blur-3xl transform translate-x-12 -translate-y-12"></div>
-        <div className="absolute left-1/3 bottom-0 w-48 h-48 bg-indigo-500/10 rounded-full blur-2xl"></div>
-
+      <div className="relative bg-primary-600 text-white rounded-3xl p-8 md:p-10 mb-8 shadow-sm overflow-hidden">
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <span className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full mb-3 uppercase tracking-wider">
-              💼 Trang tuyển dụng doanh nghiệp
+              <Briefcase className="w-3.5 h-3.5" /> Trang tuyển dụng doanh nghiệp
             </span>
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">
               {profile?.companyName || "Bảng điều khiển tuyển dụng"}
@@ -570,7 +567,7 @@ const EmployerDashboard = () => {
                       className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-r from-slate-100 to-slate-200 flex items-center justify-center">
+                    <div className="w-full h-full bg-slate-100 flex items-center justify-center">
                       <span className="text-slate-400 text-xs font-bold">Chưa cấu hình ảnh bìa</span>
                     </div>
                   )}
@@ -578,7 +575,7 @@ const EmployerDashboard = () => {
                   {/* Upload Overlay */}
                   <label className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
                     <div className="text-center text-white">
-                      <span className="block text-2xl mb-1">📷</span>
+                      <Camera className="w-6 h-6 mx-auto mb-1 text-white" />
                       <span className="text-xs font-bold">Tải ảnh bìa mới (Max 2MB)</span>
                     </div>
                     <input
@@ -607,14 +604,14 @@ const EmployerDashboard = () => {
                         className="w-full h-full object-contain"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-primary-500 to-indigo-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-inner">
+                      <div className="w-full h-full bg-primary-600 text-white flex items-center justify-center font-extrabold text-2xl shadow-inner">
                         {profile?.companyName?.charAt(0).toUpperCase() || "C"}
                       </div>
                     )}
 
                     {/* Upload Overlay */}
                     <label className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
-                      <span className="text-white text-lg">📷</span>
+                      <Camera className="w-5 h-5 text-white" />
                       <input
                         type="file"
                         accept="image/*"

@@ -1,5 +1,5 @@
-// File: src/pages/ProfilePage.jsx
 import { useEffect, useState } from "react";
+import { Camera } from "lucide-react";
 import { profileApi } from "../services/profileApi";
 import { useToast } from "../contexts/ToastContext";
 
@@ -253,10 +253,7 @@ const ProfilePage = () => {
     <div className="bg-[#fcfdfe] min-h-screen pb-16 relative">
       
       {/* --- COVER PHOTO & PROFILE HEADER --- */}
-      <div className="h-60 bg-gradient-to-r from-primary-600 via-indigo-600 to-violet-700 w-full relative overflow-hidden">
-        {/* Decorative glows */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute -left-10 bottom-0 w-80 h-80 bg-black/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div className="h-60 bg-primary-600 w-full relative overflow-hidden">
         
         <div className="container-custom relative h-full">
           <div className="absolute -bottom-10 left-4 md:left-8 flex items-end gap-5">
@@ -276,7 +273,7 @@ const ProfilePage = () => {
               />
               
               {/* Profile Image or Fallback character */}
-              <div className="w-full h-full rounded-xl overflow-hidden relative bg-gradient-to-tr from-primary-500 to-indigo-600 flex items-center justify-center text-white text-4xl font-extrabold shadow-inner">
+              <div className="w-full h-full rounded-xl overflow-hidden relative bg-primary-600 flex items-center justify-center text-white text-4xl font-extrabold shadow-inner">
                 {profile.avatarUrl ? (
                   <img
                     src={getFullUrl(profile.avatarUrl)}
@@ -289,10 +286,7 @@ const ProfilePage = () => {
                 
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center gap-1 transition-opacity duration-300 text-white z-10">
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
+                  <Camera className="w-5 h-5 text-white" />
                   <span className="text-[9px] font-bold uppercase tracking-wider">Đổi ảnh</span>
                 </div>
 

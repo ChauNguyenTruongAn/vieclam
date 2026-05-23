@@ -201,4 +201,21 @@ Nhật ký này ghi lại hành trình xây dựng dự án, các quyết địn
     *   Nâng cấp thiết kế **Thanh tìm kiếm** với icon đẹp mắt, đổ bóng sâu và gradient.
 *   **Admin Cấu hình tin nổi bật thủ công:**
     *   Xây dựng API `GET /api/admin/jobs` lấy tất cả tin tuyển dụng và `PUT /api/admin/jobs/{id}/toggle-hot` để đổi trạng thái nổi bật.
-    *   Bổ sung Tab **"Cấu hình Tin nổi bật"** trong `AdminDashboard.jsx` với giao diện toggle bật/tắt cờ `IsHot` mượt mà cho mọi bài viết.
+    *   Bổ sung Tab **"Cấu hình Tin nổi bật"** trong `AdminDashboard.jsx` với giao diện toggle bật/tắt cờ `IsHot` mượt mà cho mọi bài viết.
+
+### 📅 23/05/2026 - Giai đoạn 30: Màu đơn sắc (Solid Color), Icons hiện đại (Lucide), Sửa lỗi Lệch lưới Trang chủ & Hiển thị Vai trò (Role)
+*   **Sửa lỗi Lệch lưới việc làm Trang chủ (JobCard Grid Layout):**
+    *   Tái cấu trúc `JobCard.jsx` hỗ trợ prop `variant` với hai chế độ hiển thị: `"list"` (dạng hàng ngang cho danh sách lớn) và `"grid"` (dạng khối đứng cho lưới nhiều cột).
+    *   Giúp thẻ công việc hiển thị cân đối và không bị lệch chữ hay chèn ép chiều rộng khi thu nhỏ trên các màn hình trung bình hoặc trong bố cục 2 cột ở Trang chủ.
+*   **Loại bỏ màu Gradient sang Màu đơn sắc (Solid Brand Colors):**
+    *   Chuyển đổi toàn bộ các dải màu gradient lòe loẹt sang các tông màu đơn sắc (solid) cao cấp và chuyên nghiệp hơn.
+    *   Sử dụng màu Tím Violet (`#7c3aed`) và màu Xám tối (`#0f172a` hoặc `#1e293b`) có độ tương phản cao cho nút bấm, nền Hero, statistics card, v.v.
+*   **Tích hợp Thư viện Icons Lucide (Lucide React):**
+    *   Cài đặt và cấu hình thư viện `lucide-react` để thay thế toàn bộ emoji và các biểu tượng SVG tự tạo rải rác trên hệ thống.
+    *   Đồng bộ giao diện các icon tìm kiếm, danh mục ngành nghề, thống kê số liệu, các bộ lọc, các nút điều hướng và menu dropdown tài khoản.
+*   **Đánh dấu và làm nổi bật trang đang truy cập trên Navbar:**
+    *   Sử dụng `useLocation()` từ `react-router-dom` để theo dõi URL thực tế của ứng dụng.
+    *   Tự động tô màu tím và hiển thị thanh gạch chân động dưới liên kết trang tương ứng (Trang chủ, Việc làm, Quản lý tuyển dụng, Hàng đợi duyệt bài) để nâng cao trải nghiệm điều hướng.
+*   **Thiết kế lại huy hiệu và thông tin Vai trò (Role Display Redesign):**
+    *   Redesign badge vai trò đè góc phải của Avatar thành vòng tròn nhỏ với icon Lucide (`Shield` cho Admin, `Briefcase` cho Employer, `User` cho Seeker) cùng các nền màu đơn sắc riêng biệt (vàng, tím, xanh lá).
+    *   Bên trong Dropdown Menu tài khoản, hiển thị vai trò dưới dạng một Pill Badge đơn sắc có kèm icon đi kèm, làm nổi bật thông tin đăng nhập của người dùng.
