@@ -189,4 +189,5 @@ Hệ thống đã được seed sẵn các tài khoản mẫu với đầy đủ
 Dự án được cam kết thực hiện commit tối thiểu 1 tuần một lần, tuân thủ nghiêm ngặt quy định quản lý mã nguồn bằng Git. Lịch sử commit chi tiết được lưu trữ đầy đủ trên GitHub repository. Các báo cáo tiến độ chi tiết hàng tuần được sắp xếp tại thư mục [progress-report/](file:///d:/dotnet/jobportal/progress-report).
 
 ---
-*Chúc Thầy Cô và các bạn có trải nghiệm tốt khi kiểm thử nền tảng **ViệcLàmViệt**! Mọi phản hồi vui lòng gửi về email hoặc thông tin liên hệ phía trên.* 💚
+*Chúc Thầy Cô và các bạn có trải nghiệm tốt khi kiểm thử nền tảng **ViệcLàmViệt**! Mọi phản hồi vui lòng gửi về email hoặc thông tin liên hệ phía trên.* 💚#   v i e c l a m  
+ 
