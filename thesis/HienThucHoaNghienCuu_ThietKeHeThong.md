@@ -216,50 +216,35 @@ graph TD
 Hệ thống ViệcLàmViệt sử dụng mô hình kiến trúc phân tầng đa lớp (Multi-tier Architecture), thiết kế tách biệt hoàn toàn giữa client-side và server-side qua mô hình dưới đây:
 
 ```mermaid
-graph TD
-    %% Tầng Client
-    subgraph ClientLayer [Tầng Trình duyệt - Client Side]
-        ReactClient[ReactJS SPA / Vite]
-        AxiosRequest[Axios Client - HTTP Request]
-    end
+flowchart TB
+ subgraph ClientLayer["Tầng Trình duyệt - Client Side"]
+        ReactClient["ReactJS SPA / Vite"]
+  end
+ subgraph ApplicationLayer["Tầng Nghiệp vụ - Server Side"]
+        APIControllers["API Controllers / Port 8080"]
+        ApplicationService["Application Services"]
+        EFCore["Entity Framework Core / Fluent API"]
+        PhysicalFiles[("Server Filesystem / wwwroot")]
+  end
+ subgraph DataLayer["Tầng Dữ liệu - Data & Storage"]
+        SQLServer[("MS SQL Server / Port 1433")]
+  end
+    ReactClient -- Call API --> APIControllers
+    ApplicationService -- "5. Đọc/Ghi file tĩnh" --> PhysicalFiles
+    APIControllers -- Gọi dịch vụ --> ApplicationService
+    ApplicationService -- Truy vấn Linq --> EFCore
+    EFCore -- "4. Lưu/Truy xuất dữ liệu" --> SQLServer
 
-    %% Tầng Reverse Proxy (Docker/Nginx)
-    subgraph ProxyLayer [Tầng Điều phối - Reverse Proxy]
-        NginxProxy[Nginx Web Server / Port 80]
-    end
-
-    %% Tầng Application (Backend)
-    subgraph ApplicationLayer [Tầng Nghiệp vụ - Server Side]
-        APIControllers[API Controllers / Port 8080]
-        ApplicationService[Application Services]
-        EFCore[Entity Framework Core / Fluent API]
-    end
-
-    %% Tầng Lưu trữ & DB
-    subgraph DataLayer [Tầng Dữ liệu - Data & Storage]
-        SQLServer[(MS SQL Server / Port 1433)]
-        PhysicalFiles[(Server Filesystem / wwwroot)]
-    end
-
-    %% Mối liên kết luồng dữ liệu
-    ReactClient -->|Tương tác người dùng| AxiosRequest
-    AxiosRequest -->|1. Gọi API / Tải CV| NginxProxy
-    NginxProxy -->|2. Route static files| ReactClient
-    NginxProxy -->|3. Proxy /api requests| APIControllers
-    APIControllers -->|Gọi dịch vụ| ApplicationService
-    ApplicationService -->|Truy vấn Linq| EFCore
-    EFCore -->|4. Lưu/Truy xuất dữ liệu| SQLServer
-    ApplicationService -->|5. Đọc/Ghi file tĩnh| PhysicalFiles
-
-    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:2px;
-    classDef proxy fill:#f3e8ff,stroke:#a855f7,stroke-width:2px;
-    classDef server fill:#dcfce7,stroke:#15803d,stroke-width:2px;
-    classDef data fill:#fee2e2,stroke:#ef4444,stroke-width:2px;
-
-    class ReactClient,AxiosRequest client;
-    class NginxProxy proxy;
-    class APIControllers,ApplicationService,EFCore server;
-    class SQLServer,PhysicalFiles data;
+     ReactClient:::client
+     APIControllers:::server
+     ApplicationService:::server
+     EFCore:::server
+     PhysicalFiles:::data
+     SQLServer:::data
+    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:2px
+    classDef proxy fill:#f3e8ff,stroke:#a855f7,stroke-width:2px
+    classDef server fill:#dcfce7,stroke:#15803d,stroke-width:2px
+    classDef data fill:#fee2e2,stroke:#ef4444,stroke-width:2px
 ```
 
 ---
